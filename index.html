@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f6fb" id="tc"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>보이스잉크 VoiceInk</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"><style>:root{--bg:#f4f6fb;--sf:#fff;--sf2:#eef1f8;--fg:#0f1220;--mut:#7a8296;--ac:#3358f4;--ac2:#7c5cff;--rec:#ef4444;--bd:#e8ebf3;--r:26px;--sh:0 1px 2px #1018280d,0 8px 24px #10182810}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f6fb" id="tc"><meta name="apple-mobile-web-app-title" content="Dualvoice_andrew"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Dualvoice_andrew</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"><style>:root{--bg:#f4f6fb;--sf:#fff;--sf2:#eef1f8;--fg:#0f1220;--mut:#7a8296;--ac:#3358f4;--ac2:#7c5cff;--rec:#ef4444;--bd:#e8ebf3;--r:26px;--sh:0 1px 2px #1018280d,0 8px 24px #10182810}
 body.dark{--bg:#0b0d14;--sf:#161922;--sf2:#212533;--fg:#f2f4fa;--mut:#8d95a8;--bd:#252a38;--sh:0 1px 2px #0006,0 8px 24px #0004}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--fg);font-family:"Pretendard",system-ui,"Noto Sans KR",sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -56,7 +56,30 @@ h2.sec{font-size:13px;color:var(--mut);margin:24px 6px 8px;font-weight:800;lette
 #vbar{display:flex;position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);z-index:20;background:var(--sf);box-shadow:var(--sh);border:1px solid var(--bd);border-radius:99px;padding:4px;gap:2px}#vbar button{white-space:nowrap;padding:9px 15px;border-radius:99px;color:var(--mut);font-size:14px;font-weight:700}#vbar button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
 @media(min-width:900px){nav{position:fixed;left:16px;right:auto;top:16px;bottom:16px;width:160px;flex-direction:column;justify-content:flex-start;border-radius:28px;max-width:none;margin:0}nav button{flex:none;flex-direction:row;gap:10px;font-size:15px;padding:14px;justify-content:flex-start}main{padding-left:200px}}
 body.watch nav,body.watch .tiles,body.watch .langs,body.watch .hero,body.watch .statcard,body.watch .cases,body.watch h1.big,body.watch .chip span,body.watch .tipc,body.watch h2.sec,body.watch #fab{display:none}body.watch #mic{width:66vw;height:66vw;max-width:190px;max-height:190px}body.watch #out{font-size:24px;text-align:center}
-body.glass{--bg:#0b0d14;--sf:#171b27;--sf2:#252b3d;--fg:#fff;--mut:#c3cadb;--ac:#8aa4ff;--ac2:#b08cff;--bd:#2e3550;--sh:0 1px 2px #0006}body.glass .chip,body.glass .tiles button,body.glass .filters button{color:#fff}body.glass .tiles i{color:var(--ac)}body.glass .tiles button.on i{color:#0b0d14}body.glass #out::placeholder{color:#8f99b3;opacity:1}body.glass .tiles button.on{background:linear-gradient(160deg,#27315f,#35296a)}body.glass .res label{color:#b9c8ff}body.glass #hint,body.glass #raw{font-size:18px}body.glass #mic,body.glass .btn{color:#0b0d14}body.glass nav,body.glass .hero,body.glass .statcard,body.glass .langs,body.glass .cases,body.glass h1.big,body.glass .tipc,body.glass h2.sec,body.glass #fab{display:none}body.glass #out{font-size:34px;font-weight:700;color:#fff}</style></head><body data-v="home"><svg width="0" height="0" style="position:absolute"><defs>
+body.glass{--bg:#0b0d14;--sf:#171b27;--sf2:#252b3d;--fg:#fff;--mut:#c3cadb;--ac:#8aa4ff;--ac2:#b08cff;--bd:#2e3550;--sh:0 1px 2px #0006}body.glass .chip,body.glass .tiles button,body.glass .filters button{color:#fff}body.glass .tiles i{color:var(--ac)}body.glass .tiles button.on i{color:#0b0d14}body.glass #out::placeholder{color:#8f99b3;opacity:1}body.glass .tiles button.on{background:linear-gradient(160deg,#27315f,#35296a)}body.glass .res label{color:#b9c8ff}body.glass #hint,body.glass #raw{font-size:18px}body.glass #mic,body.glass .btn{color:#0b0d14}body.glass nav,body.glass .hero,body.glass .statcard,body.glass .langs,body.glass .cases,body.glass h1.big,body.glass .tipc,body.glass h2.sec,body.glass #fab{display:none}body.glass #out{font-size:34px;font-weight:700;color:#fff}
+#appsw{display:flex;position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);z-index:30;background:var(--sf);box-shadow:var(--sh);border:1px solid var(--bd);border-radius:99px;padding:4px;gap:2px}
+#appsw button{white-space:nowrap;padding:9px 20px;border-radius:99px;color:var(--mut);font-size:14px;font-weight:800}
+#appsw button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+main{padding-top:calc(env(safe-area-inset-top) + 66px)!important}
+body.dualon nav,body.dualon #fab{display:none}
+#dual{display:none;position:fixed;inset:0;z-index:15;background:var(--bg);flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 58px)}body.dualon #dual{display:flex}
+.dtop{display:flex;gap:8px;align-items:center;padding:4px 12px 8px}.dtabs{flex:1;display:flex;background:var(--sf2);border-radius:99px;padding:4px;gap:2px}
+.dtabs button{flex:1;padding:10px 4px;border-radius:99px;font-size:13px;font-weight:800;color:var(--mut)}.dtabs button.on{background:var(--sf);color:var(--fg);box-shadow:0 2px 6px #0001}
+#dcam{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;flex:none}
+.dp{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 12px;border-top:1px solid var(--bd)}.dp.flip{transform:rotate(180deg)}
+.dhead{display:flex;align-items:center;gap:8px}.dhead select{background:var(--sf);border:0;border-radius:14px;padding:10px;font-size:14px;font-weight:700;box-shadow:var(--sh);max-width:42vw}
+.dhead .st{flex:1;font-size:12px;color:var(--mut);min-height:14px}
+.dmic{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;flex:none}.dmic.rec{background:linear-gradient(135deg,#ef4444,#f97316);animation:ring 1.4s infinite}
+.dmsgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:6px 0}
+.dmb{background:var(--sf);box-shadow:var(--sh);border-radius:16px;padding:9px 13px;font-size:var(--dfs,19px);line-height:1.4;max-width:92%}.dmb small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.dmb.mine{align-self:flex-end;border:1px solid var(--ac)}.dmb.live{opacity:.6}
+body.dm-listen #dpB{flex:none}body.dm-listen #dpB.flip{transform:none}body.dm-listen #dpB .dmsgs,body.dm-listen #dpB .dmic{display:none}body.dm-listen .dmb{font-size:calc(var(--dfs,19px) + 4px)}
+#dtext{display:none;gap:8px;padding:8px 12px}body.dm-text #dtext{display:flex}
+#dtext input{flex:1;background:var(--sf);border:0;border-radius:16px;padding:12px 14px;font-size:15px;box-shadow:var(--sh);outline:0}
+.dbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--sf)}.dbar button{background:var(--sf2);border-radius:99px;padding:9px 13px;font-size:13px;font-weight:700}.dbar button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+#dres{display:none;position:fixed;inset:0;z-index:40;background:#0009;align-items:center;justify-content:center}#dres.open{display:flex}
+#dres .card{margin:0;width:min(92vw,420px);max-height:80vh;overflow:auto}#dres pre{white-space:pre-wrap;font:inherit;font-size:17px;line-height:1.55;margin:8px 0}
+</style></head><body data-v="home"><svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm6-4a1 1 0 1 1 2 0 8 8 0 0 1-7 7.94V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.06A8 8 0 0 1 4 11a1 1 0 1 1 2 0 6 6 0 0 0 12 0Z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.500 5.700 12 3Zm0 0a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4ZM13.500 6.500l4 4"/></symbol>
@@ -79,7 +102,8 @@ body.glass{--bg:#0b0d14;--sf:#171b27;--sf2:#252b3d;--fg:#fff;--mut:#c3cadb;--ac:
 <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 <symbol id="i-db" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 14h16v5H4zM4 14l2.500-8h11L20 14M16 16.500h.01"/></symbol>
-</defs></svg><main>
+<symbol id="i-camera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7Z"/></symbol></defs></svg><div id="appsw"><button data-a="vi" class="on">보이스잉크</button><button data-a="dt">듀얼토크</button></div>
+<main>
 <section class="view on" id="v-home">
  <h1 class="big"><span class="brand"><span class="logo"><svg width="20" height="20"><use href="#i-mic"/></svg></span>보이스잉크</span><span class="pill"><svg width="16" height="16"><use href="#i-flame"/></svg><span id="streak">0일</span></span></h1>
  <div class="card hero"><small id="greet">오늘도 말로 쓰세요</small><h2>말하면 정리된 글이<br>바로 완성돼요</h2><div class="hs" id="heros"></div></div>
@@ -111,6 +135,12 @@ body.glass{--bg:#0b0d14;--sf:#171b27;--sf2:#252b3d;--fg:#fff;--mut:#c3cadb;--ac:
  </div>
 </section>
 <section class="view" id="v-key"><h1 class="big">Gemini API 키</h1><div class="card"><div class="priv"><svg width="22" height="22"><use href="#i-lock"/></svg><div><b>이 기기에만 저장돼요</b>키는 화면에 다시 표시되지 않습니다. 바꾸려면 새 키를 입력하세요.</div></div><input class="search" type="password" id="key" placeholder="AIza..." autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:14px"><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="ksave" style="flex:1">저장</button><button class="btn g" id="kdel">삭제</button><button class="btn g" id="kcan">취소</button></div></div></section></main>
+<div id="dual"><div class="dtop"><div class="dtabs"><button data-dm="talk" class="on">실시간통역</button><button data-dm="listen">듣기</button><button data-dm="text">텍스트</button></div><button id="dcam" aria-label="카메라 번역"><svg width="22" height="22"><use href="#i-camera"/></svg></button></div>
+<section class="dp flip" id="dpB"><div class="dhead"><select id="dlB"></select><span class="st" id="dstB"></span><button class="dmic" id="dmicB" aria-label="마이크"><svg width="26" height="26"><use href="#i-mic"/></svg></button></div><div class="dmsgs" id="dmB"></div></section><section class="dp" id="dpA"><div class="dhead"><select id="dlA"></select><span class="st" id="dstA"></span><button class="dmic" id="dmicA" aria-label="마이크"><svg width="26" height="26"><use href="#i-mic"/></svg></button></div><div class="dmsgs" id="dmA"></div></section>
+<div id="dtext"><input id="dti" placeholder="내가 하는 말을 입력하세요" autocomplete="off"><button class="btn" id="dsend">보내기</button></div>
+<div class="dbar"><button id="dauto" class="on">자동 교대</button><button id="dtts" class="on">🔊 읽기</button><button id="dflip" class="on">↕ 상대 방향</button><button id="dsum">요약</button><button id="dexp">공유</button><button id="dclr">비우기</button></div>
+<input type="file" id="dfile" accept="image/*" capture="environment" hidden></div>
+<div id="dres"><div class="card"><b id="drt" style="font-size:16px">번역 결과</b><pre id="drb"></pre><div style="display:flex;gap:8px"><button class="btn g" id="drc">복사</button><button class="btn g" id="drs">읽기</button><button class="btn" id="drx" style="margin-left:auto">닫기</button></div></div></div>
 <div id="exitdlg" style="display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center"><div class="card" style="margin:0;width:min(86vw,340px);text-align:center"><b style="font-size:18px">앱을 종료할까요?</b><p style="color:var(--mut);margin:8px 0 16px">종료하면 마이크도 꺼집니다.</p><div style="display:flex;gap:10px"><button class="btn g" id="exno" style="flex:1">계속 사용</button><button class="btn" id="exyes" style="flex:1">나가기</button></div></div></div>
 <button id="fab" aria-label="단어 추가"><svg width="28" height="28"><use href="#i-plus"/></svg></button><div class="toast" id="toast"></div>
 <nav id="nav"><button data-v="home" class="on"><svg width="22" height="22"><use href="#i-home"/></svg>홈</button><button data-v="hist"><svg width="22" height="22"><use href="#i-clock"/></svg>기록</button><button data-v="dict"><svg width="22" height="22"><use href="#i-book"/></svg>사전</button><button data-v="set"><svg width="22" height="22"><use href="#i-user"/></svg>계정</button></nav><script>
@@ -119,7 +149,7 @@ if(window.VIAndroid){(function(){const mk=(f,i)=>f.map(t=>Object.assign([{transc
 function SRs(){const s=this;s.lang='ko-KR';s.interimResults=true;s.continuous=true;s.onresult=s.onend=s.onerror=null;s._f=[];
 s.start=()=>{s._f=[];window.__vsr=s;VIAndroid.start(s.lang)};s.stop=()=>VIAndroid.stop();s.abort=()=>VIAndroid.abort();
 s.part=t=>{s.onresult&&s.onresult({resultIndex:s._f.length,results:mk(s._f,t)})};
-s.fin=t=>{s._f.push(t);s.onresult&&s.onresult({resultIndex:s._f.length-1,results:mk(s._f,'')})};
+s.fin=t=>{s._f.push(t);s.onresult&&s.onresult({resultIndex:s._f.length-1,results:mk(s._f,'')});if(!s.continuous)VIAndroid.stop()};
 s.end=()=>{s.onend&&s.onend()};s.err=c=>{s.onerror&&s.onerror({error:c})}}
 window.SpeechRecognition=SRs})()}
 /* watch -> phone history import */
@@ -135,7 +165,7 @@ $('lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').j
 $('lang').value=L.vlang||'ko-KR';$('to').value=L.vto||'English';
 $('tg').innerHTML=LANGS.map(l=>'<label><input type="checkbox" class="tgc" value="'+l[2]+'"> '+l[1]+'</label>').join('');
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
-let cv='home';function show(v,np){if(v!==cv&&!np)history.pushState({v},'');cv=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='hist')rh();if(v==='dict')rd();if(v==='set')rs();document.querySelector('main').scrollTop=0;document.body.dataset.v=v}
+let cv='home';function show(v,np){if(v!==cv&&!np)history.pushState({v},'');cv=v;document.body.classList.toggle('dualon',v==='dual');document.querySelectorAll('#appsw button').forEach(b=>b.classList.toggle('on',(b.dataset.a==='dt')===(v==='dual')));if(v!=='dual'&&window.dStop)dStop();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='hist')rh();if(v==='dict')rd();if(v==='set')rs();document.querySelector('main').scrollTop=0;document.body.dataset.v=v}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function segs(id,attr,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset[attr])})}
 const ML={dictate:'정리된 글',translate:'번역',ask:'답변·수정 결과'};
@@ -204,6 +234,83 @@ let exiting=false;window.addEventListener('popstate',e=>{if(exiting)return;const
  $('exitdlg').style.display='flex';history.pushState({v:cv},'')});
 $('exno').onclick=()=>$('exitdlg').style.display='none';
 $('exyes').onclick=()=>{if(window.VIAndroid){VIAndroid.exit();return}exiting=true;try{if(rec)rec.abort()}catch(e){}history.go(-2);setTimeout(()=>{try{window.close()}catch(e){}},300)};
+
+/* ===== DualTalk (듀얼토크) ===== */
+const D={m:'talk',tts:true,auto:true,rec:null,side:null,msgs:J('dtm','[]')};
+const dn=c=>(LANGS.find(l=>l[0]===c)||[0,0,c])[2];
+const dl=s=>$('dl'+s).value;
+for(const s of['A','B'])$('dl'+s).innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
+$('dlA').value=L.dla||'ko-KR';$('dlB').value=L.dlb||'en-US';
+$('dlA').onchange=()=>{L.dla=dl('A');dRender()};$('dlB').onchange=()=>{L.dlb=dl('B');dRender()};
+const esc=t=>String(t||'').replace(/</g,'&lt;');
+function dRender(live){
+ const all=D.msgs.concat(live?[live]:[]);
+ if(D.m==='listen'){
+  $('dmA').innerHTML=all.map(m=>'<div class="dmb'+(m===live?' live':'')+'">'+esc(m.t.A||'…')+(m.t.B?'<small>'+esc(m.t.B)+'</small>':'')+'</div>').join('');
+ }else{
+  for(const s of['A','B'])$('dm'+s).innerHTML=all.map(m=>'<div class="dmb'+(m.side===s?' mine':'')+(m===live?' live':'')+'">'+esc(m.t[s]||'…')+'</div>').join('');
+ }
+ for(const s of['A','B'])$('dm'+s).scrollTop=1e9;
+ L.dtm=JSON.stringify(D.msgs.slice(-60));
+}
+dRender();
+async function dTr(text,from,to){
+ const g=(L.vd||'').replace(/\n/g,'; ');
+ const o=await ai('Translate from '+dn(from)+' to '+dn(to)+' as a natural live interpreter. '+(L.dtone?'Tone: '+L.dtone+'. ':'')+(g?'Glossary (source=target): '+g+'. ':'')+'Output only the translation.\n\n'+text);
+ if(o)return o;
+ try{const sc=c=>c.startsWith('zh')?'zh-CN':c.slice(0,2);const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sc(from)+'|'+sc(to));return (await r.json()).responseData.translatedText}catch(e){return '(번역 실패)'}
+}
+function dSpeak(t,lang){if(!D.tts||D.m==='text'||!window.speechSynthesis||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang;speechSynthesis.speak(u)}
+function dStop(keep){const r=D.rec;D.rec=null;if(!keep)D.side=null;if(r)try{r.abort()}catch(e){};['A','B'].forEach(s=>$('dmic'+s).classList.remove('rec'));try{if(!keep)speechSynthesis.cancel()}catch(e){}}
+function dListen(s){
+ if(!SR){alert('음성 인식을 지원하는 안드로이드 크롬/삼성 인터넷이나 보이스잉크 앱에서 열어 주세요');return}
+ dStop(true);D.side=s;
+ const lis=D.m==='listen',micS=lis?'A':s,side=lis?'B':s,other=lis?'A':(s==='A'?'B':'A');
+ const src=dl(side),dst=dl(other);
+ const r=new SR();D.rec=r;r.lang=src;r.interimResults=true;r.continuous=false;let fin='';
+ $('dmic'+micS).classList.add('rec');$('dst'+micS).textContent=lis?'상대 말을 듣는 중…':dn(src)+' 듣는 중…';
+ r.onresult=e=>{let i='';fin='';for(let k=0;k<e.results.length;k++){const x=e.results[k];if(x.isFinal)fin+=x[0].transcript;else i+=x[0].transcript}dRender({side,t:{[side]:fin+i}})};
+ r.onerror=e=>{$('dst'+micS).textContent=e.error==='no-speech'?'':'오류: '+e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed')D.side=null};
+ r.onend=async()=>{
+  $('dmic'+micS).classList.remove('rec');if(D.rec!==r)return;D.rec=null;$('dst'+micS).textContent='';
+  const text=fin.trim();
+  if(text){const m={side,t:{[side]:text}};D.msgs.push(m);dRender();const tr=await dTr(dictFix(text),src,dst);m.t[other]=tr;dRender();dSpeak(tr,dst)}else dRender();
+  if(D.auto&&D.side){const nx=lis?'A':(text?(s==='A'?'B':'A'):s);setTimeout(()=>{if(D.side)dListen(nx)},350)}
+ };
+ try{r.start()}catch(e){}
+}
+for(const s of['A','B'])$('dmic'+s).onclick=()=>D.side?dStop():dListen(s);
+function dMode(m){dStop();D.m=m;document.body.classList.remove('dm-talk','dm-listen','dm-text');document.body.classList.add('dm-'+m);
+ document.querySelectorAll('.dtabs button').forEach(b=>b.classList.toggle('on',b.dataset.dm===m));
+ $('dtts').classList.toggle('on',D.tts&&m!=='text');$('dflip').style.display=m==='listen'?'none':'';dRender()}
+document.querySelectorAll('.dtabs button').forEach(b=>b.onclick=()=>dMode(b.dataset.dm));
+document.body.classList.add('dm-talk');
+$('dauto').onclick=()=>{D.auto=!D.auto;$('dauto').classList.toggle('on',D.auto)};
+$('dtts').onclick=()=>{if(D.m==='text')return toast('텍스트 모드에서는 읽기가 꺼져 있어요');D.tts=!D.tts;$('dtts').classList.toggle('on',D.tts);if(!D.tts)try{speechSynthesis.cancel()}catch(e){}};
+let dfl=true;$('dflip').onclick=()=>{dfl=!dfl;$('dflip').classList.toggle('on',dfl);$('dpB').classList.toggle('flip',dfl)};
+$('dclr').onclick=()=>{D.msgs=[];dRender()};
+$('dexp').onclick=()=>{const t=D.msgs.map(m=>dn(dl(m.side))+': '+m.t[m.side]+'\n  → '+(m.t[m.side==='A'?'B':'A']||'')).join('\n');if(!t)return toast('내용이 없어요');navigator.share?navigator.share({text:t}).catch(()=>{}):(navigator.clipboard.writeText(t),toast('복사됨'))};
+$('dsum').onclick=async()=>{if(!D.msgs.length)return toast('요약할 대화가 없어요');if(!L.vk)return toast('계정에서 Gemini API 키를 입력하세요');dShow('대화 요약','요약 중…');const o=await ai('Summarize this bilingual conversation in Korean in 3-5 bullet points:\n'+D.msgs.map(m=>m.t[m.side]).join('\n'));dShow('대화 요약',o||'요약에 실패했어요. 다시 시도하세요')};
+async function dSend(){const t=$('dti').value.trim();if(!t)return;$('dti').value='';const m={side:'A',t:{A:t}};D.msgs.push(m);dRender();const tr=await dTr(dictFix(t),dl('A'),dl('B'));m.t.B=tr;dRender()}
+$('dsend').onclick=dSend;$('dti').onkeydown=e=>{if(e.key==='Enter')dSend()};
+/* result dialog + camera (보기 모드) */
+let dres='';
+function dShow(title,body){$('drt').textContent=title;$('drb').textContent=body;dres=body;$('dres').classList.add('open')}
+$('drx').onclick=()=>{$('dres').classList.remove('open');try{speechSynthesis.cancel()}catch(e){}};
+$('drc').onclick=()=>{navigator.clipboard.writeText(dres);toast('복사됨')};
+$('drs').onclick=()=>{const u=new SpeechSynthesisUtterance(dres.slice(0,400));u.lang=dl('A');speechSynthesis.speak(u)};
+$('dcam').onclick=()=>{if(!L.vk)return toast('계정에서 Gemini API 키를 입력하세요');$('dfile').click()};
+$('dfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ dShow('카메라 번역','글자를 읽는 중…');
+ const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(f)});
+ const A=dn(dl('A')),B=dn(dl('B'));let out=null;
+ for(const md of ['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.5-flash-lite']){try{
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+md+':generateContent?key='+L.vk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:f.type||'image/jpeg',data:b64}},{text:'Read all the text in this image and translate it. Output: first the '+A+' translation, then a blank line, then the '+B+' translation. If there is no text, say so briefly.'}]}]})});
+  if(r.ok){const j=await r.json();out=j.candidates?.[0]?.content?.parts?.[0]?.text?.trim();if(out)break}}catch(x){}}
+ dShow('카메라 번역',out||'번역에 실패했어요. 다시 시도하세요')};
+/* app switch */
+document.querySelectorAll('#appsw button').forEach(b=>b.onclick=()=>show(b.dataset.a==='dt'?'dual':'home'));
+
 mini();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 
 document.querySelectorAll('#cases .case').forEach(b=>b.onclick=()=>{L.dtone=b.dataset.tone;toast(b.firstChild.nextSibling?b.textContent.split(/(?=[가-힣]+$)/)[0]+' 말투 적용':'적용');setMode('dictate');document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m==='dictate'))});
