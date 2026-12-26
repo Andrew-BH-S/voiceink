@@ -165,7 +165,7 @@ $('lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').j
 $('lang').value=L.vlang||'ko-KR';$('to').value=L.vto||'English';
 $('tg').innerHTML=LANGS.map(l=>'<label><input type="checkbox" class="tgc" value="'+l[2]+'"> '+l[1]+'</label>').join('');
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
-let cv='home';function show(v,np){if(v!==cv&&!np)history.pushState({v},'');cv=v;document.body.classList.toggle('dualon',v==='dual');document.querySelectorAll('#appsw button').forEach(b=>b.classList.toggle('on',(b.dataset.a==='dt')===(v==='dual')));if(v!=='dual'&&window.dStop)dStop();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='hist')rh();if(v==='dict')rd();if(v==='set')rs();document.querySelector('main').scrollTop=0;document.body.dataset.v=v}
+let cv='home';function show(v,np){if(v!==cv&&!np)history.pushState({v},'');cv=v;document.body.classList.toggle('dualon',v==='dual');document.querySelectorAll('#appsw button').forEach(b=>b.classList.toggle('on',(b.dataset.a==='dt')===(v==='dual')));if(v!=='dual'&&window.dReady)dStop();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='hist')rh();if(v==='dict')rd();if(v==='set')rs();document.querySelector('main').scrollTop=0;document.body.dataset.v=v}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 function segs(id,attr,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset[attr])})}
 const ML={dictate:'정리된 글',translate:'번역',ask:'답변·수정 결과'};
@@ -308,6 +308,7 @@ $('dfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+md+':generateContent?key='+L.vk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{inline_data:{mime_type:f.type||'image/jpeg',data:b64}},{text:'Read all the text in this image and translate it. Output: first the '+A+' translation, then a blank line, then the '+B+' translation. If there is no text, say so briefly.'}]}]})});
   if(r.ok){const j=await r.json();out=j.candidates?.[0]?.content?.parts?.[0]?.text?.trim();if(out)break}}catch(x){}}
  dShow('카메라 번역',out||'번역에 실패했어요. 다시 시도하세요')};
+window.dReady=1;
 /* app switch */
 document.querySelectorAll('#appsw button').forEach(b=>b.onclick=()=>show(b.dataset.a==='dt'?'dual':'home'));
 
