@@ -116,6 +116,19 @@ body.glass{--bg:#0b0d14;--sf:#171b27;--sf2:#252b3d;--fg:#fff;--mut:#c3cadb;--ac:
 <div id="exitdlg" style="display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center"><div class="card" style="margin:0;width:min(86vw,340px);text-align:center"><b style="font-size:18px">앱을 종료할까요?</b><p style="color:var(--mut);margin:8px 0 16px">종료하면 마이크도 꺼집니다.</p><div style="display:flex;gap:10px"><button class="btn g" id="exno" style="flex:1">계속 사용</button><button class="btn" id="exyes" style="flex:1">나가기</button></div></div></div>
 <button id="fab" aria-label="단어 추가"><svg width="28" height="28"><use href="#i-plus"/></svg></button><div class="toast" id="toast"></div>
 <nav id="nav"><button data-v="home" class="on"><svg width="22" height="22"><use href="#i-home"/></svg>홈</button><button data-v="hist"><svg width="22" height="22"><use href="#i-clock"/></svg>기록</button><button data-v="dict"><svg width="22" height="22"><use href="#i-book"/></svg>사전</button><button data-v="set"><svg width="22" height="22"><use href="#i-user"/></svg>계정</button></nav><script>
+/* native bridge (Android app): speech recognition shim */
+if(window.VIAndroid){(function(){const mk=(f,i)=>f.map(t=>Object.assign([{transcript:t}],{isFinal:true})).concat(i?[Object.assign([{transcript:i}],{isFinal:false})]:[]);
+function SRs(){const s=this;s.lang='ko-KR';s.interimResults=true;s.continuous=true;s.onresult=s.onend=s.onerror=null;s._f=[];
+s.start=()=>{s._f=[];window.__vsr=s;VIAndroid.start(s.lang)};s.stop=()=>VIAndroid.stop();s.abort=()=>VIAndroid.abort();
+s.part=t=>{s.onresult&&s.onresult({resultIndex:s._f.length,results:mk(s._f,t)})};
+s.fin=t=>{s._f.push(t);s.onresult&&s.onresult({resultIndex:s._f.length-1,results:mk(s._f,'')})};
+s.end=()=>{s.onend&&s.onend()};s.err=c=>{s.onerror&&s.onerror({error:c})}}
+window.SpeechRecognition=SRs})()}
+/* watch -> phone history import */
+window.viImport=function(arr){try{const seen=JSON.parse(localStorage.vwts||'[]'),M=['dictate','translate','ask'];let n=0;const h=JSON.parse(localStorage.vh||'[]');
+for(const x of arr){if(seen.includes(x.ts))continue;seen.push(x.ts);h.unshift({o:x.r,r:x.o||'',m:M[x.m]||'dictate',ts:x.ts,w:1});n++;
+try{const s=JSON.parse(localStorage.vs||'{"w":0,"sec":0,"n":0,"days":[]}');s.w+=(x.o||x.r).trim().split(/\s+/).length;s.n++;const d=new Date(x.ts).toISOString().slice(0,10);if(!s.days.includes(d))s.days.push(d);localStorage.vs=JSON.stringify(s)}catch(e){}}
+h.sort((a,b)=>b.ts-a.ts);localStorage.vh=JSON.stringify(h.slice(0,300));localStorage.vwts=JSON.stringify(seen.slice(-500));try{mini();rh()}catch(e){}return n}catch(e){return -1}};
 const $=i=>document.getElementById(i),L=localStorage,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const LANGS=[["ko-KR","한국어","Korean"],["en-US","English","English"],["ja-JP","日本語","Japanese"],["zh-CN","中文","Chinese"],["es-ES","Español","Spanish"],["fr-FR","Français","French"],["de-DE","Deutsch","German"],["vi-VN","Tiếng Việt","Vietnamese"],["th-TH","ไทย","Thai"]];
 let mode='dictate',rec=null,on=false,final='',lastRaw='',t0=0,ht='all',dt='all';
@@ -150,7 +163,7 @@ function applyTheme(){const t=L.vth||'system';document.body.classList.toggle('da
 /* history */
 const MN={dictate:'받아쓰기',translate:'번역',ask:'질문·수정'};
 function rh(){$('keep').value=L.vk2||'99999';const q=$('hq').value.toLowerCase();const h=prune().filter(x=>(ht==='all'||x.m===ht)&&(!q||x.o.toLowerCase().includes(q)));
- $('hl').innerHTML=h.length?h.map((x,i)=>'<div class="item"><p>'+x.o.replace(/</g,'&lt;')+'</p><span class="tag">'+MN[x.m||'dictate']+'</span><small>'+new Date(x.ts).toLocaleString()+'</small><div class="act"><button data-c="'+i+'">복사</button><button data-u="'+i+'">홈으로 보내기</button>'+(x.r?'<button data-r="'+i+'">원문</button>':'')+'<button data-d="'+i+'">삭제</button></div></div>').join(''):'<div class="empty"><div class="ei"><svg width="38" height="38"><use href="#i-clock"/></svg></div><b>아직 받아쓴 내용이 없습니다</b><span>다양한 앱에서 받아쓰기를 하면<br>전체 기록이 여기에 나타납니다.</span></div>';
+ $('hl').innerHTML=h.length?h.map((x,i)=>'<div class="item"><p>'+x.o.replace(/</g,'&lt;')+'</p><span class="tag">'+MN[x.m||'dictate']+'</span>'+(x.w?'<span class="tag">워치</span>':'')+'<small>'+new Date(x.ts).toLocaleString()+'</small><div class="act"><button data-c="'+i+'">복사</button><button data-u="'+i+'">홈으로 보내기</button>'+(x.r?'<button data-r="'+i+'">원문</button>':'')+'<button data-d="'+i+'">삭제</button></div></div>').join(''):'<div class="empty"><div class="ei"><svg width="38" height="38"><use href="#i-clock"/></svg></div><b>아직 받아쓴 내용이 없습니다</b><span>다양한 앱에서 받아쓰기를 하면<br>전체 기록이 여기에 나타납니다.</span></div>';
  $('hl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.dataset,i=+(d.c??d.u??d.r??d.d),x=h[i];if(d.c!==undefined){navigator.clipboard.writeText(x.o);toast('복사됨')}if(d.u!==undefined){$('out').value=x.o;show('home')}if(d.r!==undefined){alert(x.r)}if(d.d!==undefined){const all=prune();all.splice(all.findIndex(z=>z.ts===x.ts&&z.o===x.o),1);L.vh=JSON.stringify(all);rh()}})}
 segs('hf','t',t=>{ht=t;rh()});$('hq').oninput=rh;
 /* dictionary */
@@ -192,7 +205,7 @@ history.replaceState({root:1},'');history.pushState({v:'home'},'');
 let exiting=false;window.addEventListener('popstate',e=>{if(exiting)return;const s=e.state;if(s&&s.v){show(s.v,true);return}
  $('exitdlg').style.display='flex';history.pushState({v:cv},'')});
 $('exno').onclick=()=>$('exitdlg').style.display='none';
-$('exyes').onclick=()=>{exiting=true;try{if(rec)rec.abort()}catch(e){}history.go(-2);setTimeout(()=>{try{window.close()}catch(e){}},300)};
+$('exyes').onclick=()=>{if(window.VIAndroid){VIAndroid.exit();return}exiting=true;try{if(rec)rec.abort()}catch(e){}history.go(-2);setTimeout(()=>{try{window.close()}catch(e){}},300)};
 mini();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 
 document.querySelectorAll('#cases .case').forEach(b=>b.onclick=()=>{L.dtone=b.dataset.tone;toast(b.firstChild.nextSibling?b.textContent.split(/(?=[가-힣]+$)/)[0]+' 말투 적용':'적용');setMode('dictate');document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m==='dictate'))});
