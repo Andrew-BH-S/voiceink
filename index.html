@@ -65,7 +65,7 @@ body.dualon nav,body.dualon #fab{display:none}
 #dual{display:none;position:fixed;inset:0;z-index:15;background:var(--bg);flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 58px)}body.dualon #dual{display:flex}
 .dtop{display:flex;gap:8px;align-items:center;padding:4px 12px 8px}.dtabs{flex:1;display:flex;background:var(--sf2);border-radius:99px;padding:4px;gap:2px}
 .dtabs button{flex:1;padding:10px 4px;border-radius:99px;font-size:13px;font-weight:800;color:var(--mut)}.dtabs button.on{background:var(--sf);color:var(--fg);box-shadow:0 2px 6px #0001}
-#dcam{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;flex:none}
+#dcam{flex:1;color:var(--mut)}
 .dp{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 12px;border-top:1px solid var(--bd)}.dp.flip{transform:rotate(180deg)}
 .dhead{display:flex;align-items:center;gap:8px}.dhead select{background:var(--sf);border:0;border-radius:14px;padding:10px;font-size:14px;font-weight:700;box-shadow:var(--sh);max-width:42vw}
 .dhead .st{flex:1;font-size:12px;color:var(--mut);min-height:14px}
@@ -238,7 +238,7 @@ $('exyes').onclick=()=>{if(window.VIAndroid){VIAndroid.exit();return}exiting=tru
 
 /* ===== DualTalk (듀얼토크) ===== */
 const D={m:'talk',tts:true,auto:true,rec:null,side:null,msgs:J('dtm','[]')};
-const dn=c=>(LANGS.find(l=>l[0]===c)||[0,0,c])[2];
+const dn=c=>(LANGS.find(l=>l[0]===c)||[0,0,c])[2];const dk=c=>(LANGS.find(l=>l[0]===c)||[0,c])[1];
 const dl=s=>$('dl'+s).value;
 for(const s of['A','B'])$('dl'+s).innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
 $('dlA').value=L.dla||'ko-KR';$('dlB').value=L.dlb||'en-US';
@@ -272,7 +272,7 @@ function dListen(s){
  const lis=D.m==='listen',micS=lis?'A':s,side=lis?'B':s,other=lis?'A':(s==='A'?'B':'A');
  const src=dl(side),dst=dl(other);
  const r=new SR();D.rec=r;r.lang=src;r.interimResults=true;r.continuous=false;let fin='';
- $('dmic'+micS).classList.add('rec');$('dst'+micS).textContent=lis?'상대 말을 듣는 중…':dn(src)+' 듣는 중…';
+ $('dmic'+micS).classList.add('rec');$('dst'+micS).textContent=lis?'상대 말을 듣는 중…':dk(src)+' 듣는 중…';
  r.onresult=e=>{let i='';fin='';for(let k=0;k<e.results.length;k++){const x=e.results[k];if(x.isFinal)fin+=x[0].transcript;else i+=x[0].transcript}dRender({side,t:{[side]:fin+i}})};
  r.onerror=e=>{$('dst'+micS).textContent=e.error==='no-speech'?'':'오류: '+e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed')D.side=null};
  r.onend=async()=>{
