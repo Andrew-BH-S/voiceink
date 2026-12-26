@@ -79,7 +79,7 @@ body.dm-listen #dpB{flex:none}body.dm-listen #dpB.flip{transform:none}body.dm-li
 .dbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--sf)}.dbar button{background:var(--sf2);border-radius:99px;padding:9px 13px;font-size:13px;font-weight:700}.dbar button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
 #dres{display:none;position:fixed;inset:0;z-index:40;background:#0009;align-items:center;justify-content:center}#dres.open{display:flex}
 #dres .card{margin:0;width:min(92vw,420px);max-height:80vh;overflow:auto}#dres pre{white-space:pre-wrap;font:inherit;font-size:17px;line-height:1.55;margin:8px 0}
-#dpbd{display:none;position:fixed;inset:0;background:#0009;z-index:45;align-items:center;justify-content:center}#dpbd.open{display:flex}#dpbd .card{width:min(92vw,400px);max-height:80vh;overflow:auto;margin:0}.pbr{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--sf2)}.pbr span{flex:1;font-weight:700;font-size:14px}.pbr button{background:var(--sf2);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700}</style></head><body data-v="home"><svg width="0" height="0" style="position:absolute"><defs>
+#dpbd{display:none;position:fixed;inset:0;background:#0009;z-index:45;align-items:center;justify-content:center}#dpbd.open{display:flex}#dpbd .card{width:min(92vw,400px);max-height:80vh;overflow:auto;margin:0}.pbr{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--sf2)}.pbr span{flex:1;font-weight:700;font-size:14px}.pbr button{background:var(--sf2);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700}.dtabs button{padding:10px 2px;font-size:12.5px;white-space:nowrap}body.dm-text .dmic,body.dm-text #dflip{display:none}body.dm-text #dpB.flip{transform:none}body.dm-text .dhead .st{color:#e11d48}</style></head><body data-v="home"><svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm6-4a1 1 0 1 1 2 0 8 8 0 0 1-7 7.94V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.06A8 8 0 0 1 4 11a1 1 0 1 1 2 0 6 6 0 0 0 12 0Z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.500 5.700 12 3Zm0 0a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4ZM13.500 6.500l4 4"/></symbol>
@@ -135,7 +135,7 @@ body.dm-listen #dpB{flex:none}body.dm-listen #dpB.flip{transform:none}body.dm-li
  </div>
 </section>
 <section class="view" id="v-key"><h1 class="big">Gemini API 키</h1><div class="card"><div class="priv"><svg width="22" height="22"><use href="#i-lock"/></svg><div><b>이 기기에만 저장돼요</b>키는 화면에 다시 표시되지 않습니다. 바꾸려면 새 키를 입력하세요.</div></div><input class="search" type="password" id="key" placeholder="AIza..." autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:14px"><div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="ksave" style="flex:1">저장</button><button class="btn g" id="kdel">삭제</button><button class="btn g" id="kcan">취소</button></div></div></section></main>
-<div id="dual"><div class="dtop"><div class="dtabs"><button data-dm="talk" class="on">실시간통역</button><button data-dm="listen">듣기</button><button data-dm="text">텍스트</button></div><button id="dcam" aria-label="카메라 번역"><svg width="22" height="22"><use href="#i-camera"/></svg></button></div>
+<div id="dual"><div class="dtop"><div class="dtabs"><button data-dm="talk" class="on">실시간통역</button><button data-dm="text">텍스트입력</button><button data-dm="listen">듣기</button><button id="dcam" aria-label="촬영 번역">촬영</button></div></div>
 <section class="dp flip" id="dpB"><div class="dhead"><select id="dlB"></select><span class="st" id="dstB"></span><button class="dmic" id="dmicB" aria-label="마이크"><svg width="26" height="26"><use href="#i-mic"/></svg></button></div><div class="dmsgs" id="dmB"></div></section><section class="dp" id="dpA"><div class="dhead"><select id="dlA"></select><span class="st" id="dstA"></span><button class="dmic" id="dmicA" aria-label="마이크"><svg width="26" height="26"><use href="#i-mic"/></svg></button></div><div class="dmsgs" id="dmA"></div></section>
 <div id="dtext"><input id="dti" placeholder="내가 하는 말을 입력하세요" autocomplete="off"><button class="btn" id="dsend">보내기</button></div>
 <div class="dbar"><button id="dauto" class="on">자동 교대</button><button id="dtts" class="on">🔊 읽기</button><button id="dflip" class="on">↕ 상대 방향</button><button id="dpb">문구집</button><button id="dpaste">붙여넣기 번역</button><button id="dsum">요약</button><button id="dexp">공유</button><button id="dclr">비우기</button></div>
@@ -225,7 +225,7 @@ $('speak').onclick=speak;$('copy').onclick=()=>{navigator.clipboard.writeText($(
 $('clear').onclick=()=>{$('out').value='';$('raw').textContent=''};$('undo').onclick=()=>{if(lastRaw){$('out').value=lastRaw;toast('원문으로 되돌렸습니다')}else toast('되돌릴 내용이 없습니다')};
 let before='';$('out').onfocus=()=>before=$('out').value;$('out').onblur=()=>{if(L.vlearn==='0')return;const a=before.split(/\s+/),b=$('out').value.split(/\s+/);if(a.length!==b.length||a.length>80)return;const d=[];a.forEach((w,i)=>{if(w!==b[i]&&w.length>1&&b[i].length>1)d.push(w+'='+b[i])});if(d.length&&d.length<=3){const c=(L.vd||'').split('\n').filter(Boolean);d.forEach(x=>{if(!c.includes(x))c.push(x)});L.vd=c.join('\n');toast('사전에 학습: '+d.join(', '))}};
 function view(v){document.body.classList.remove('watch','glass');if(v)document.body.classList.add(v);document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===v));document.getElementById('tc').content=v==='glass'?'#0b0d14':'#f4f6fb';show('home');history.replaceState(history.state,'',v?'?mode='+v:location.pathname)}
-document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>view(b.dataset.w));document.addEventListener('keydown',e=>{if(e.key==='Escape')view('')});const q=new URLSearchParams(location.search);view(q.get('mode')||'');if(q.get('m')){document.querySelector('#modes [data-m="'+q.get('m')+'"]')?.click()}if(q.get('text'))$('out').value=q.get('text');
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>view(b.dataset.w));document.addEventListener('keydown',e=>{if(e.key==='Escape')view('')});const q=new URLSearchParams(location.search);window.__q=q;view(q.get('mode')||'');if(q.get('m')){document.querySelector('#modes [data-m="'+q.get('m')+'"]')?.click()}if(q.get('text'))$('out').value=q.get('text');
 $('kopen').onclick=()=>{$('key').value='';show('key')};
 $('kcan').onclick=()=>{$('key').value='';history.back()};
 $('ksave').onclick=()=>{const k=$('key').value.trim();if(!k)return toast('키를 입력하세요');if(!/^AIza/.test(k)&&!confirm('일반적인 Gemini 키 형식(AIza로 시작)이 아닙니다. 그래도 저장할까요?'))return;L.vk=k;$('key').value='';toast('저장됨');history.back()};
@@ -256,10 +256,13 @@ function dRender(live){
 }
 dRender();
 async function dTr(text,from,to){
+ if(from.slice(0,2)===to.slice(0,2)&&from.slice(0,2)!=='zh')return text;
  const g=(L.vd||'').replace(/\n/g,'; ');
- const o=await ai('Translate from '+dn(from)+' to '+dn(to)+' as a natural live interpreter. '+(L.dtone?'Tone: '+L.dtone+'. ':'')+(g?'Glossary (source=target): '+g+'. ':'')+'Output only the translation.\n\n'+text);
+ let o=null;try{o=await ai('Translate from '+dn(from)+' to '+dn(to)+' as a natural live interpreter. '+(L.dtone?'Tone: '+L.dtone+'. ':'')+(g?'Glossary (source=target): '+g+'. ':'')+'Output only the translation.\n\n'+text)}catch(e){}
  if(o)return o;
- try{const sc=c=>c.startsWith('zh')?'zh-CN':c.slice(0,2);const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sc(from)+'|'+sc(to));return (await r.json()).responseData.translatedText}catch(e){return '(번역 실패)'}
+ try{const sc=c=>c.startsWith('zh')?'zh-CN':c.slice(0,2);const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sc(from)+'|'+sc(to));const j=await r.json();const t=j.responseData&&j.responseData.translatedText;
+  if(j.responseStatus==200&&t&&!/MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t))return t}catch(e){}
+ return '⚠ 번역하지 못했어요. 계정 탭에 Gemini 키를 넣거나 잠시 후 다시 시도하세요';
 }
 function dSpeak(t,lang){if(!D.tts||D.m==='text'||!window.speechSynthesis||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang;speechSynthesis.speak(u)}
 function dStop(keep){const r=D.rec;D.rec=null;if(!keep)D.side=null;if(r)try{r.abort()}catch(e){};['A','B'].forEach(s=>$('dmic'+s).classList.remove('rec'));try{if(!keep)speechSynthesis.cancel()}catch(e){}}
@@ -283,7 +286,7 @@ function dListen(s){
 for(const s of['A','B'])$('dmic'+s).onclick=()=>D.side?dStop():dListen(s);
 function dMode(m){dStop();D.m=m;document.body.classList.remove('dm-talk','dm-listen','dm-text');document.body.classList.add('dm-'+m);
  document.querySelectorAll('.dtabs button').forEach(b=>b.classList.toggle('on',b.dataset.dm===m));
- $('dtts').classList.toggle('on',D.tts&&m!=='text');$('dflip').style.display=m==='listen'?'none':'';dRender()}
+ $('dtts').classList.toggle('on',D.tts&&m!=='text');$('dflip').style.display=m==='talk'?'':'none';dRender()}
 document.querySelectorAll('.dtabs button').forEach(b=>b.onclick=()=>dMode(b.dataset.dm));
 document.body.classList.add('dm-talk');
 $('dauto').onclick=()=>{D.auto=!D.auto;$('dauto').classList.toggle('on',D.auto)};
@@ -323,7 +326,7 @@ $('dpaste').onclick=dPaste;
 if('mediaSession' in navigator){try{const go=()=>{if(cv!=='dual')return;D.side?dStop():dListen(D.m==='listen'?'A':'A')};
  for(const a of['play','pause','nexttrack','previoustrack'])navigator.mediaSession.setActionHandler(a,go);
  navigator.mediaSession.metadata=new MediaMetadata({title:'Dualvoice_andrew',artist:'이어폰 버튼으로 통역 시작/중지'})}catch(e){}}
-{const q=new URLSearchParams(location.search);if(q.get('app')==='dual'){show('dual',1);const m=q.get('dm');if(m)dMode(m);if(q.get('paste'))setTimeout(dPaste,400)}}
+{const q=window.__q||new URLSearchParams(location.search);if(q.get('app')==='dual'){show('dual',1);const m=q.get('dm');if(m)dMode(m);if(q.get('paste'))setTimeout(dPaste,400)}}
 
 window.dReady=1;
 /* app switch */
