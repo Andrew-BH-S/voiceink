@@ -326,7 +326,7 @@ $('dpaste').onclick=dPaste;
 if('mediaSession' in navigator){try{const go=()=>{if(cv!=='dual')return;D.side?dStop():dListen(D.m==='listen'?'A':'A')};
  window.dvMedia=go;for(const a of['play','pause','nexttrack','previoustrack'])navigator.mediaSession.setActionHandler(a,go);
  navigator.mediaSession.metadata=new MediaMetadata({title:'Dualvoice_andrew',artist:'이어폰 버튼으로 통역 시작/중지'})}catch(e){}}
-{const q=window.__q||new URLSearchParams(location.search);if(q.get('app')==='dual'){show('dual',1);const m=q.get('dm');if(m)dMode(m);if(q.get('paste'))setTimeout(dPaste,400);if(q.get('tx')){const tx=q.get('tx');setTimeout(async()=>{const m={side:'A',t:{A:tx}};D.msgs.push(m);dRender();m.t.B=await dTr(tx,dl('A'),dl('B'));dRender()},500)}if(q.get('big')){document.documentElement.style.setProperty('--dfs','30px');document.body.classList.add('dbig');if(m==='listen'||!m)setTimeout(()=>{try{dListen('A')}catch(e){}},900)}}}
+{const q=window.__q||new URLSearchParams(location.search);if(q.get('app')==='dual'){show('dual',1);const m=q.get('dm');if(m)dMode(m);if(q.get('paste'))setTimeout(dPaste,400);if(q.get('cam'))setTimeout(()=>{try{$('dcam').click()}catch(e){}},1200);if(q.get('tx')){const tx=q.get('tx');setTimeout(async()=>{const m={side:'A',t:{A:tx}};D.msgs.push(m);dRender();m.t.B=await dTr(tx,dl('A'),dl('B'));dRender()},500)}if(q.get('big')){document.documentElement.style.setProperty('--dfs','30px');document.body.classList.add('dbig');if(m==='listen'||!m)setTimeout(()=>{try{dListen('A')}catch(e){}},900)}}}
 
 window.dReady=1;
 /* app switch */
