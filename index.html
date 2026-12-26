@@ -1,120 +1,147 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>말결 VoiceInk</title>
+<meta name="theme-color" content="#0f172a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>말결 VoiceInk</title>
 <style>
-:root{--bg:#111827;--card:#1f2937;--fg:#f3f4f6;--mut:#9ca3af;--acc:#6366f1;--rec:#ef4444}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans KR",sans-serif;padding:env(safe-area-inset-top) 12px 24px}
-h1{font-size:18px;margin:12px 0}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-select,button,input,textarea{background:var(--card);color:var(--fg);border:1px solid #374151;border-radius:10px;padding:10px;font-size:15px}
-button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc)}
-#mic{width:96px;height:96px;border-radius:50%;background:var(--acc);border:none;font-size:34px;display:block;margin:16px auto}
-#mic.rec{background:var(--rec);animation:p 1s infinite}@keyframes p{50%{transform:scale(1.08)}}
-#out{width:100%;min-height:140px;font-size:17px;line-height:1.5}
-#raw{color:var(--mut);font-size:13px;min-height:18px}
-.hist div{background:var(--card);border-radius:10px;padding:10px;margin:6px 0;font-size:14px;white-space:pre-wrap}
-details{margin:10px 0}summary{color:var(--mut)}
-body.watch h1,body.watch .adv,body.watch details,body.watch #raw,body.watch .hist{display:none}
-body.watch #mic{width:70vw;height:70vw;max-width:220px;max-height:220px;font-size:60px}
-body.watch #out{font-size:22px;min-height:90px;text-align:center}
-body.glass{background:#000;--card:#000;--fg:#fff}body.glass #out{font-size:30px;border:2px solid #fff}body.glass .hist,body.glass details{display:none}
-body.light{--bg:#f8fafc;--card:#e2e8f0;--fg:#0f172a;--mut:#475569}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#334155;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;display:none}
-dialog{background:var(--card);color:var(--fg);border:1px solid #374151;border-radius:14px;max-width:94vw;width:480px}dialog label{display:block;margin:8px 0 2px;color:var(--mut);font-size:13px}dialog select,dialog input[type=text],dialog input[type=password],dialog textarea{width:100%}
-.stat{display:inline-block;background:var(--bg);border-radius:10px;padding:8px 12px;margin:4px;min-width:110px}.stat b{display:block;font-size:20px}
+:root{--bg:#0b1020;--sf:#141b34;--sf2:#1c2547;--fg:#eef2ff;--mut:#8b97c3;--ac:#6366f1;--ac2:#22d3ee;--rec:#ef4444;--bd:#27315a;--r:18px}
+body.light{--bg:#f4f6fb;--sf:#fff;--sf2:#eef1fa;--fg:#111827;--mut:#64748b;--bd:#dfe4f2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans KR",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+header{padding:calc(env(safe-area-inset-top) + 12px) 18px 6px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.3px}header h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+.pill{background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--mut)}
+main{flex:1;overflow-y:auto;padding:8px 16px 96px}
+.view{display:none;max-width:720px;margin:0 auto}.view.on{display:block}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin:12px 0}
+.seg{display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:4px;gap:4px}
+.seg button{flex:1;padding:10px 4px;border-radius:99px;font-size:14px;color:var(--mut);font-weight:600}.seg button.on{background:var(--ac);color:#fff;box-shadow:0 4px 14px #6366f155}
+.langs{display:flex;align-items:center;gap:8px;margin:12px 0}
+.langs select{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px;font-size:15px;appearance:none;text-align:center}
+.swap{width:42px;height:42px;border-radius:50%;background:var(--sf2);font-size:18px}
+.stage{display:flex;flex-direction:column;align-items:center;padding:18px 0 6px}
+#mic{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:44px;box-shadow:0 10px 36px #6366f166;transition:.2s;position:relative}
+#mic.rec{background:var(--rec);box-shadow:0 0 0 0 #ef444466;animation:ring 1.3s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 28px #ef444400}100%{box-shadow:0 0 0 0 #ef444400}}
+#hint{color:var(--mut);font-size:14px;margin-top:14px;min-height:20px;text-align:center}
+#raw{color:var(--mut);font-size:15px;min-height:22px;text-align:center;padding:0 8px}
+.res{position:relative}.res label{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.5px}
+#out{width:100%;min-height:150px;background:transparent;border:0;outline:0;resize:vertical;font-size:18px;line-height:1.6;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{background:var(--sf2);border-radius:99px;padding:9px 14px;font-size:14px;font-weight:600}.chip:active{transform:scale(.96)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.st{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:center}.st b{display:block;font-size:22px}.st span{font-size:12px;color:var(--mut)}
+h2{font-size:15px;color:var(--mut);margin:20px 4px 6px;font-weight:700}
+.item{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:8px 0}.item p{margin:0 0 8px;line-height:1.5;white-space:pre-wrap}.item small{color:var(--mut)}
+.item .act{display:flex;gap:14px;margin-top:6px;font-size:13px}.item .act button{color:var(--ac2);font-weight:600}.tag{display:inline-block;background:var(--sf2);color:var(--mut);border-radius:8px;padding:2px 8px;font-size:11px;margin-right:6px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.filters button{white-space:nowrap;background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:8px 14px;font-size:13px;color:var(--mut)}.filters button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.search{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0;outline:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}.row small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.row select,.row input[type=text],.row input[type=password]{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:8px;max-width:55%}
+.sw{appearance:none;width:46px;height:28px;border-radius:99px;background:var(--sf2);border:1px solid var(--bd);position:relative;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}.sw:checked{background:var(--ac)}.sw:checked:after{left:21px;background:#fff}
+.btn{background:var(--ac);color:#fff;border-radius:12px;padding:11px 16px;font-weight:700}.btn.g{background:var(--sf2);color:var(--fg)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--bd);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;color:var(--mut);font-size:11px;font-weight:600}nav button i{font-style:normal;font-size:22px}nav button.on{color:var(--ac2)}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0009;backdrop-filter:blur(8px);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;display:none}
+.tgs{display:flex;flex-wrap:wrap;gap:6px}.tgs label{background:var(--sf2);border-radius:99px;padding:7px 12px;font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+@media(min-width:900px){body{flex-direction:row-reverse}nav{position:static;flex-direction:column;width:190px;border-top:0;border-right:1px solid var(--bd);padding:24px 10px;justify-content:flex-start;gap:6px}nav button{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px;justify-content:flex-start}nav button.on{background:var(--sf2)}.wrap{flex:1;display:flex;flex-direction:column;min-width:0}main{padding-bottom:30px}}
+body.watch header,body.watch nav,body.watch .seg,body.watch .langs,body.watch .stats,body.watch h2,body.watch .chips{display:none}body.watch #mic{width:70vw;height:70vw;max-width:190px;max-height:190px}body.watch #out{font-size:24px;text-align:center}
+body.glass{background:#000;--sf:#000;--bd:#fff}body.glass nav,body.glass .stats,body.glass .langs{display:none}body.glass #out{font-size:34px;font-weight:700}
 </style></head><body>
-<h1>🎙 말결 VoiceInk <small style="color:var(--mut)">말하면 정리된 글로</small></h1>
-<div class="row adv" id="modes">
-<button data-m="dictate" class="on">받아쓰기</button><button data-m="translate">번역</button><button data-m="ask">질문/수정</button></div>
-<div class="row adv">
-<select id="lang"><option value="ko-KR">한국어</option><option value="en-US">English</option><option value="ja-JP">日本語</option><option value="zh-CN">中文</option><option value="es-ES">Español</option></select>
-<select id="to"><option value="English">→ English</option><option value="Korean">→ 한국어</option><option value="Japanese">→ 日本語</option><option value="Chinese">→ 中文</option><option value="Spanish">→ Español</option></select>
-<select id="tone"><option value="">앱: 자동</option><option value="messenger chat: casual, short, natural">메신저</option><option value="work chat like Slack: clear and friendly">업무 채팅</option><option value="note: bullet points, structured">메모(정리)</option><option value="casual and friendly">캐주얼</option><option value="polite and formal">격식</option><option value="concise">간결</option><option value="email">이메일</option></select></div>
-<button id="mic" aria-label="녹음">🎙</button>
-<div id="raw"></div>
-<textarea id="out" placeholder="여기에 결과가 나옵니다. 질문/수정 모드에서는 수정할 글을 여기에 두고 말로 지시하세요."></textarea>
-<div class="row"><button id="undo">↩ 원문 복원</button><button id="copyLast">마지막 복사</button><button id="copy">복사</button><button id="share">공유</button><button id="speak">읽기</button><button id="clear">지우기</button></div>
-<div class="row adv"><select id="view"><option value="">폰 화면</option><option value="watch">워치 모드</option><option value="glass">글래스 모드</option></select></div>
-<div class="row"><button id="statBtn">📊 통계</button><button id="setBtn">⚙ 설정·사전</button></div>
-<dialog id="statDlg"><h3>내 통계</h3><div id="statBody"></div><button onclick="statDlg.close()">닫기</button></dialog>
-<dialog id="setDlg"><h3>설정</h3>
-<label>Gemini API 키 (이 기기에만 저장)</label><input id="key" type="password">
-<label>번역 대상 언어 (번역 모드, 최대 3개)</label><div id="targets"></div>
-<label>화면 테마</label><select id="theme"><option value="system">시스템</option><option value="dark">다크</option><option value="light">라이트</option></select>
-<label>마이크 방식</label><select id="ptt"><option value="toggle">눌러서 시작/다시 눌러 종료(핸즈프리)</option><option value="hold">누르는 동안만 녹음</option></select>
-<label><input type="checkbox" id="snd"> 시작/종료 효과음</label>
-<label><input type="checkbox" id="learn" checked> 내가 고친 단어를 사전에 자동 학습</label>
-<label>기록 보관 기간</label><select id="keep"><option value="1">24시간</option><option value="7">1주</option><option value="30">1개월</option><option value="365">1년</option><option value="99999">영구</option><option value="0">저장 안 함</option></select>
-<button id="delAll">기록 전체 삭제</button>
-<label>내 사전 (한 줄에 하나: 들린말=올바른말 또는 단어)</label><input type="text" id="dsearch" placeholder="검색"><textarea id="dict" rows="5"></textarea>
-<button id="dimp">파일 가져오기(txt/csv)</button><input type="file" id="dfile" accept=".txt,.csv" hidden>
-<div style="margin-top:10px"><button id="save">저장</button> <button onclick="setDlg.close()">닫기</button></div></dialog>
-<div class="hist" id="hist"></div><div class="toast" id="toast"></div>
+<nav id="nav"><button data-v="home" class="on"><i>🎙</i>홈</button><button data-v="hist"><i>🕘</i>기록</button><button data-v="dict"><i>📖</i>사전</button><button data-v="set"><i>⚙️</i>설정</button></nav>
+<div class="wrap"><header><h1>말결 <span>VoiceInk</span></h1><div class="pill" id="streak">🔥 0일</div></header>
+<main>
+<section class="view on" id="v-home">
+ <div class="seg" id="modes"><button data-m="dictate" class="on">받아쓰기</button><button data-m="translate">번역</button><button data-m="ask">질문·수정</button></div>
+ <div class="langs"><select id="lang"></select><button class="swap" id="swap" aria-label="언어 바꾸기">⇄</button><select id="to"></select></div>
+ <div class="stage"><button id="mic" aria-label="녹음">🎙</button><div id="hint">버튼을 눌러 말하세요</div></div>
+ <div id="raw"></div>
+ <div class="card res"><label id="olabel">결과</label><textarea id="out" placeholder="말하면 여기에 정리된 글이 나타납니다"></textarea>
+  <div class="chips"><button class="chip" id="copy">📋 복사</button><button class="chip" id="undo">↩ 원문</button><button class="chip" id="share">↗ 공유</button><button class="chip" id="speak">🔊 읽기</button><button class="chip" id="clear">✕ 지우기</button></div></div>
+ <h2>오늘의 기록</h2><div class="stats" id="mini"></div>
+ <h2>화면 모드</h2><div class="seg" id="views"><button data-w="" class="on">폰</button><button data-w="watch">워치</button><button data-w="glass">글래스</button></div>
+</section>
+<section class="view" id="v-hist"><div class="filters" id="hf"><button data-t="all" class="on">전체</button><button data-t="dictate">받아쓰기</button><button data-t="translate">번역</button><button data-t="ask">질문·수정</button></div><input class="search" id="hq" placeholder="기록 검색"><div id="hl"></div></section>
+<section class="view" id="v-dict"><input class="search" id="dq" placeholder="사전 검색"><div class="filters" id="df"><button data-t="all" class="on">전체</button><button data-t="fix">교정(자동 학습)</button><button data-t="word">단어</button></div>
+ <div class="card"><div style="display:flex;gap:8px"><input class="search" id="dn" style="margin:0" placeholder="새 단어 또는 들린말=올바른말"><button class="btn" id="da">추가</button></div><div style="margin-top:8px"><button class="btn g" id="dimp">파일 가져오기</button><input type="file" id="dfile" accept=".txt,.csv" hidden></div></div><div id="dl"></div></section>
+<section class="view" id="v-set">
+ <h2>통계</h2><div class="stats" id="big"></div>
+ <h2>입력</h2><div class="card"><div class="row"><div>마이크 방식<small>핸즈프리 또는 누르는 동안</small></div><select id="ptt"><option value="toggle">눌러서 켜고 끄기</option><option value="hold">누르는 동안</option></select></div>
+ <div class="row"><div>효과음<small>시작·종료 소리</small></div><input type="checkbox" class="sw" id="snd"></div>
+ <div class="row"><div>고친 단어 자동 학습<small>결과를 수정하면 사전에 추가</small></div><input type="checkbox" class="sw" id="learn"></div>
+ <div class="row"><div>음성 읽기 자동<small>번역·결과를 소리로</small></div><input type="checkbox" class="sw" id="atts"></div></div>
+ <h2>문체·번역</h2><div class="card"><div class="row"><div>앱별 말투</div><select id="tone"><option value="">자동</option><option value="messenger chat: casual, short, natural">메신저</option><option value="work chat like Slack: clear and friendly">업무 채팅</option><option value="note: bullet points, structured">메모</option><option value="polite and formal">격식</option></select></div>
+ <div class="row" style="display:block"><div>번역 대상 (최대 3개)</div><div class="tgs" id="tg" style="margin-top:8px"></div></div></div>
+ <h2>AI</h2><div class="card"><div class="row"><div>Gemini API 키<small>이 기기에만 저장</small></div><input type="password" id="key" placeholder="AIza..."></div></div>
+ <h2>데이터</h2><div class="card"><div class="row"><div>기록 보관</div><select id="keep"><option value="1">24시간</option><option value="7">1주</option><option value="30">1개월</option><option value="365">1년</option><option value="99999">영구</option><option value="0">저장 안 함</option></select></div>
+ <div class="row"><div>화면 테마</div><select id="theme"><option value="system">시스템</option><option value="dark">다크</option><option value="light">라이트</option></select></div>
+ <div class="row"><div>기록 전체 삭제</div><button class="btn g" id="delAll">삭제</button></div></div>
+</section></main></div><div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id),L=localStorage;let mode='dictate',rec=null,on=false,final='';
-
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let tab='all';
-function prune(){const d=+(L.vk2||99999);let h=JSON.parse(L.vh||'[]').map(x=>typeof x==='string'?{o:x,r:'',m:'dictate',ts:Date.now()}:x);if(d===0)h=[];else h=h.filter(x=>Date.now()-x.ts<d*864e5);L.vh=JSON.stringify(h);return h}
-function hist(){const h=prune().filter(x=>tab==='all'||(tab==='ask'?x.m==='ask':x.m!=='ask'));$('hist').innerHTML='<div class="row"><button data-t="all">전체</button><button data-t="dictate">받아쓰기</button><button data-t="ask">질문/수정</button></div>'+h.map((x,i)=>'<div>'+x.o.replace(/</g,'&lt;')+'<br><small style="color:var(--mut)">'+new Date(x.ts).toLocaleString()+'</small> <a href="#" data-c="'+i+'">복사</a> <a href="#" data-d="'+i+'">삭제</a></div>').join('');
- $('hist').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;hist()});
- $('hist').querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();navigator.clipboard.writeText(h[a.dataset.c].o);toast('복사됨')});
- $('hist').querySelectorAll('[data-d]').forEach(a=>a.onclick=e=>{e.preventDefault();const all=prune();all.splice(all.findIndex(z=>z.ts===h[a.dataset.d].ts&&z.o===h[a.dataset.d].o),1);L.vh=JSON.stringify(all);hist()})}
-function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
-let lastRaw='',lastOut='';function addHist(t,raw){if(L.vk2==='0')return;const h=prune();h.unshift({o:t,r:raw||'',m:mode,ts:Date.now()});L.vh=JSON.stringify(h.slice(0,200));hist()}
+const $=i=>document.getElementById(i),L=localStorage,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const LANGS=[["ko-KR","한국어","Korean"],["en-US","English","English"],["ja-JP","日本語","Japanese"],["zh-CN","中文","Chinese"],["es-ES","Español","Spanish"],["fr-FR","Français","French"],["de-DE","Deutsch","German"],["vi-VN","Tiếng Việt","Vietnamese"],["th-TH","ไทย","Thai"]];
+let mode='dictate',rec=null,on=false,final='',lastRaw='',t0=0,ht='all',dt='all';
+const J=(k,d)=>{try{return JSON.parse(L[k]||d)}catch(e){return JSON.parse(d)}};
+$('lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');$('to').innerHTML=LANGS.map(l=>'<option value="'+l[2]+'">'+l[1]+'</option>').join('');
+$('lang').value=L.vlang||'ko-KR';$('to').value=L.vto||'English';
+$('tg').innerHTML=LANGS.map(l=>'<label><input type="checkbox" class="tgc" value="'+l[2]+'"> '+l[1]+'</label>').join('');
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='hist')rh();if(v==='dict')rd();if(v==='set')rs();document.querySelector('main').scrollTop=0}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function segs(id,attr,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset[attr])})}
+const ML={dictate:'정리된 글',translate:'번역',ask:'답변·수정 결과'};
+function setMode(m){mode=m;$('to').style.visibility=m==='translate'?'visible':'hidden';$('olabel').textContent=ML[m];$('hint').textContent=m==='ask'?'결과 칸의 글을 두고 말로 지시하세요':'버튼을 눌러 말하세요'}
+segs('modes','m',setMode);setMode('dictate');
+$('swap').onclick=()=>{const a=$('lang').value,b=LANGS.find(l=>l[2]===$('to').value)[0];$('lang').value=b;$('to').value=LANGS.find(l=>l[0]===a)[2]};
+$('lang').onchange=()=>L.vlang=$('lang').value;$('to').onchange=()=>L.vto=$('to').value;
+/* data */
+function prune(){const d=+(L.vk2||99999);let h=J('vh','[]').map(x=>typeof x==='string'?{o:x,r:'',m:'dictate',ts:Date.now()}:x);h=d===0?[]:h.filter(x=>Date.now()-x.ts<d*864e5);L.vh=JSON.stringify(h);return h}
+function addHist(o,r){if(L.vk2==='0')return;const h=prune();h.unshift({o,r,m:mode,ts:Date.now()});L.vh=JSON.stringify(h.slice(0,300))}
+function stat(raw){const s=J('vs','{"w":0,"sec":0,"n":0,"days":[]}');s.w+=raw.trim().split(/\s+/).length;s.sec+=Math.max(1,(Date.now()-t0)/1000);s.n++;const d=new Date().toISOString().slice(0,10);if(!s.days.includes(d))s.days.push(d);L.vs=JSON.stringify(s);mini()}
+function stats(){const s=J('vs','{"w":0,"sec":0,"n":0,"days":[]}');const wpm=s.sec?Math.round(s.w/(s.sec/60)):0,saved=Math.max(0,Math.round(s.w/40-s.sec/60));const ds=[...s.days].sort();let best=0,run=0,prev=null;for(const d of ds){run=prev&&(new Date(d)-new Date(prev))===864e5?run+1:1;best=Math.max(best,run);prev=d}const td=new Date().toISOString().slice(0,10),y=new Date(Date.now()-864e5).toISOString().slice(0,10);return{w:s.w,wpm,min:Math.round(s.sec/60),saved,days:ds.length,cur:(ds.at(-1)===td||ds.at(-1)===y)?run:0,best,n:s.n}}
+const card=(a,b)=>'<div class="st"><b>'+a+'</b><span>'+b+'</span></div>';
+function mini(){const s=stats();$('streak').textContent='🔥 '+s.cur+'일';$('mini').innerHTML=card(s.w,'받아쓴 단어')+card(s.wpm,'WPM')+card(s.saved+'분','절약한 시간')}
+function rs(){const s=stats();$('big').innerHTML=card(s.w,'받아쓴 단어')+card(s.wpm,'평균 WPM')+card(s.saved+'분','절약한 시간')+card(s.days,'활동일')+card(s.cur+'일','현재 연속')+card(s.best+'일','최장 연속');
+ $('key').value=L.vk||'';$('ptt').value=L.vptt||'toggle';$('snd').checked=L.vsnd==='1';$('learn').checked=L.vlearn!=='0';$('atts').checked=L.vatts==='1';$('tone').value=L.dtone||'';$('keep').value=L.vk2||'99999';$('theme').value=L.vth||'system';
+ const ts=J('vt','["English"]');document.querySelectorAll('.tgc').forEach(c=>c.checked=ts.includes(c.value))}
+function bindSet(){const sv=()=>{L.vk=$('key').value.trim();L.vptt=$('ptt').value;L.vsnd=$('snd').checked?'1':'0';L.vlearn=$('learn').checked?'1':'0';L.vatts=$('atts').checked?'1':'0';L.dtone=$('tone').value;L.vk2=$('keep').value;L.vth=$('theme').value;applyTheme()};
+ document.querySelectorAll('#v-set select,#v-set input').forEach(e=>e.onchange=sv);
+ document.querySelectorAll('.tgc').forEach(c=>c.onchange=()=>{if(document.querySelectorAll('.tgc:checked').length>3){c.checked=false;return toast('최대 3개')}L.vt=JSON.stringify([...document.querySelectorAll('.tgc:checked')].map(x=>x.value))});
+ $('delAll').onclick=()=>{if(confirm('기록을 모두 삭제할까요?')){L.vh='[]';rh();toast('삭제됨')}}}bindSet();
+function applyTheme(){const t=L.vth||'system';document.body.classList.toggle('light',t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches))}applyTheme();
+/* history */
+const MN={dictate:'받아쓰기',translate:'번역',ask:'질문·수정'};
+function rh(){const q=$('hq').value.toLowerCase();const h=prune().filter(x=>(ht==='all'||x.m===ht)&&(!q||x.o.toLowerCase().includes(q)));
+ $('hl').innerHTML=h.length?h.map((x,i)=>'<div class="item"><p>'+x.o.replace(/</g,'&lt;')+'</p><span class="tag">'+MN[x.m||'dictate']+'</span><small>'+new Date(x.ts).toLocaleString()+'</small><div class="act"><button data-c="'+i+'">복사</button><button data-u="'+i+'">홈으로 보내기</button>'+(x.r?'<button data-r="'+i+'">원문</button>':'')+'<button data-d="'+i+'">삭제</button></div></div>').join(''):'<div class="empty">아직 기록이 없습니다.<br>홈에서 말해 보세요.</div>';
+ $('hl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.dataset,i=+(d.c??d.u??d.r??d.d),x=h[i];if(d.c!==undefined){navigator.clipboard.writeText(x.o);toast('복사됨')}if(d.u!==undefined){$('out').value=x.o;show('home')}if(d.r!==undefined){alert(x.r)}if(d.d!==undefined){const all=prune();all.splice(all.findIndex(z=>z.ts===x.ts&&z.o===x.o),1);L.vh=JSON.stringify(all);rh()}})}
+segs('hf','t',t=>{ht=t;rh()});$('hq').oninput=rh;
+/* dictionary */
+function rd(){const q=$('dq').value.toLowerCase();const ls=(L.vd||'').split('\n').filter(Boolean).map((l,i)=>({l,i})).filter(x=>(dt==='all'||(dt==='fix')===x.l.includes('='))&&(!q||x.l.toLowerCase().includes(q)));
+ $('dl').innerHTML=ls.length?ls.map(x=>'<div class="item" style="display:flex;justify-content:space-between;align-items:center"><div>'+(x.l.includes('=')?'<span class="tag">교정</span>'+x.l.replace('=',' → '):'<span class="tag">단어</span>'+x.l).replace(/<(?!\/?span)/g,'&lt;')+'</div><button data-x="'+x.i+'" style="color:var(--rec);font-weight:700">삭제</button></div>').join(''):'<div class="empty">사전이 비어 있습니다.<br>고친 단어는 자동으로 추가됩니다.</div>';
+ $('dl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const a=(L.vd||'').split('\n').filter(Boolean);a.splice(+b.dataset.x,1);L.vd=a.join('\n');rd()})}
+segs('df','t',t=>{dt=t;rd()});$('dq').oninput=rd;
+$('da').onclick=()=>{const v=$('dn').value.trim();if(!v)return;L.vd=((L.vd||'')+'\n'+v).trim();$('dn').value='';rd();toast('추가됨')};
+$('dimp').onclick=()=>$('dfile').click();$('dfile').onchange=async e=>{const t=await e.target.files[0].text();const ws=t.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);L.vd=[...new Set((L.vd||'').split('\n').concat(ws))].filter(Boolean).join('\n');rd();toast(ws.length+'개 추가')};
+/* AI */
 function dictFix(t){(L.vd||'').split('\n').forEach(l=>{const[a,b]=l.split('=');if(a&&b)t=t.split(a.trim()).join(b.trim())});return t}
-function clean(t){
- t=t.replace(/\b(um+|uh+|er+|you know|like,)\b/gi,'').replace(/(^|\s)(음+|어+|그+|저기|뭐냐|이제)(?=\s)/g,' ');
- t=t.replace(/\b(\w+)(\s+\1\b)+/gi,'$1').replace(/([가-힣]{2,})(\s+\1)+/g,'$1');
- const m=t.split(/(?:아니\s|아니아니|I mean|no wait|actually,?)\s*/i);if(m.length>1&&m[m.length-1].trim().length>2)t=m[m.length-1];
- t=t.replace(/\s+/g,' ').trim();if(t&&!/[.!?。]$/.test(t))t+=/[가-힣]/.test(t)?'.':'.';return dictFix(t)}
-async function ai(prompt){const k=L.vk;if(!k)return null;
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
- const j=await r.json();return j.candidates?.[0]?.content?.parts?.[0]?.text?.trim()||null}
-async function process(raw){
- const tone=$('tone').value,dict=(L.vd||'').replace(/\n/g,', ');let out;
- try{
-  if(mode==='dictate'){out=await ai('Rewrite this speech transcript as polished written text in the same language. Remove filler words and repetition, keep only the speaker\'s final intent when they self-correct, fix punctuation. '+(tone?'Tone: '+tone+'. ':'')+(dict?'Preferred terms: '+dict+'. ':'')+'Output only the text.\n\n'+raw)}
-  else if(mode==='translate'){const ts=JSON.parse(L.vt||'["English"]').slice(0,3);const res=[];for(const t of ts){const o=await ai('Translate into '+t+' naturally like a local writes it. Output only the translation.\n\n'+raw);res.push(o?(ts.length>1?t+': '+o:o):null)}out=res.includes(null)?null:res.join('\n')}
-  else{const base=$('out').value.trim();out=await ai(base?'Edit the following text according to the spoken instruction. Output only the result.\n\nText:\n'+base+'\n\nInstruction: '+raw:'Answer or draft as requested, concisely. Instruction: '+raw)}
- }catch(e){out=null}
- if(!out){out=mode==='dictate'?clean(raw):(mode==='translate'?'(번역하려면 설정에서 Gemini API 키를 넣어 주세요)\n'+raw:'(AI 기능은 Gemini API 키가 필요합니다)\n'+raw)}
- $('out').value=mode==='dictate'&&$('out').value&&!$('out').dataset.fresh?($('out').value+' '+out):out;$('out').dataset.fresh='';lastRaw=raw;lastOut=out;addHist(out,raw);stat(raw);beep(660);
- if(document.body.classList.contains('glass'))speak()}
+function clean(t){t=t.replace(/\b(um+|uh+|er+|you know)\b/gi,'').replace(/(^|\s)(음+|어+|그+|저기|뭐냐)(?=\s)/g,' ');t=t.replace(/\b(\w+)(\s+\1\b)+/gi,'$1').replace(/([가-힣]{2,})(\s+\1)+/g,'$1');const m=t.split(/(?:아니\s|아니아니|I mean|no wait)\s*/i);if(m.length>1&&m.at(-1).trim().length>2)t=m.at(-1);t=t.replace(/\s+/g,' ').trim();if(t&&!/[.!?。]$/.test(t))t+='.';return dictFix(t)}
+async function ai(p){const k=L.vk;if(!k)return null;try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});const j=await r.json();return j.candidates?.[0]?.content?.parts?.[0]?.text?.trim()||null}catch(e){return null}}
+async function free(t,to){const c={English:'en',Korean:'ko',Japanese:'ja',Chinese:'zh-CN',Spanish:'es',French:'fr',German:'de',Vietnamese:'vi',Thai:'th'}[to];try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+$('lang').value.slice(0,2)+'|'+c);return (await r.json()).responseData.translatedText}catch(e){return null}}
+async function proc(raw){const tone=L.dtone||'',dict=(L.vd||'').replace(/\n/g,', ');let out=null;$('hint').textContent='정리 중…';
+ if(mode==='dictate')out=await ai('Rewrite this speech transcript as polished written text in the same language. Remove fillers and repetition, keep only the final intent when the speaker self-corrects, fix punctuation. '+(tone?'Tone: '+tone+'. ':'')+(dict?'Preferred terms: '+dict+'. ':'')+'Output only the text.\n\n'+raw)||clean(raw);
+ else if(mode==='translate'){const ts=J('vt','["English"]').slice(0,3);const rs=[];for(const t of (L.vk?ts:[$('to').value])){const o=(await ai('Translate into '+t+' naturally like a local. Output only the translation.\n\n'+raw))||await free(raw,t)||'(번역 실패)';rs.push(ts.length>1&&L.vk?t+': '+o:o)}out=rs.join('\n')}
+ else{const base=$('out').value.trim();out=await ai(base?'Edit the text per the spoken instruction. Output only the result.\n\nText:\n'+base+'\n\nInstruction: '+raw:'Answer or draft concisely: '+raw)||'(AI 기능은 설정에서 Gemini API 키가 필요합니다)\n'+raw}
+ $('out').value=out;lastRaw=raw;addHist(out,raw);stat(raw);beep(660);$('hint').textContent='완료. 다시 눌러 계속 말하세요';if(L.vatts==='1'||document.body.classList.contains('glass'))speak()}
 function beep(f){if(L.vsnd!=='1')return;try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.08)}catch(e){}}
-let t0=0;function start(){t0=Date.now();beep(880);if(!SR){alert('이 브라우저는 음성 인식을 지원하지 않습니다. 안드로이드 크롬/삼성 인터넷을 사용하세요.');return}
- rec=new SR();rec.lang=$('lang').value;rec.interimResults=true;rec.continuous=true;final='';
+function start(){if(!SR){alert('음성 인식을 지원하는 안드로이드 크롬/삼성 인터넷/데스크톱 크롬에서 열어 주세요');return}t0=Date.now();beep(880);rec=new SR();rec.lang=$('lang').value;rec.interimResults=true;rec.continuous=true;final='';
  rec.onresult=e=>{let i='';for(let k=e.resultIndex;k<e.results.length;k++){const r=e.results[k];if(r.isFinal)final+=r[0].transcript+' ';else i+=r[0].transcript}$('raw').textContent=final+i};
- rec.onend=()=>{if(on){on=false;$('mic').classList.remove('rec');if(final.trim())process(final.trim())}};
- rec.onerror=e=>{$('raw').textContent='오류: '+e.error};
- rec.start();on=true;$('mic').classList.add('rec');if(navigator.vibrate)navigator.vibrate(30)}
-function stop(){if(rec){rec.stop()}}
-function stat(raw){const s=JSON.parse(L.vs||'{"w":0,"sec":0,"n":0,"days":[]}');s.w+=raw.trim().split(/\s+/).length;s.sec+=Math.max(1,(Date.now()-t0)/1000);s.n++;const d=new Date().toISOString().slice(0,10);if(!s.days.includes(d))s.days.push(d);L.vs=JSON.stringify(s)}
+ rec.onend=()=>{if(on){on=false;$('mic').classList.remove('rec');if(final.trim())proc(final.trim());else $('hint').textContent='들리지 않았어요. 다시 시도하세요'}};
+ rec.onerror=e=>$('hint').textContent='오류: '+e.error;rec.start();on=true;$('mic').classList.add('rec');$('hint').textContent='듣는 중… 다 말하면 다시 누르세요';$('raw').textContent='';if(navigator.vibrate)navigator.vibrate(25)}
+function stop(){rec&&rec.stop()}
 $('mic').onclick=()=>{if(L.vptt==='hold')return;on?stop():start()};$('mic').onpointerdown=()=>{if(L.vptt==='hold'&&!on)start()};$('mic').onpointerup=()=>{if(L.vptt==='hold'&&on)stop()};
-document.addEventListener('keydown',e=>{if(e.altKey&&e.code==='Space'){e.preventDefault();on?stop():start()}if(e.altKey&&/^Digit[123]$/.test(e.code)){document.querySelectorAll('#modes button')[+e.code.slice(5)-1].click()}});
-document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x==b))});
-$('copy').onclick=()=>navigator.clipboard.writeText($('out').value);
-$('share').onclick=()=>navigator.share?navigator.share({text:$('out').value}):$('copy').click();
-function speak(){const u=new SpeechSynthesisUtterance($('out').value);u.lang=mode==='translate'?{English:'en-US',Korean:'ko-KR',Japanese:'ja-JP',Chinese:'zh-CN',Spanish:'es-ES'}[$('to').value]:$('lang').value;speechSynthesis.cancel();speechSynthesis.speak(u)}
-$('speak').onclick=speak;$('clear').onclick=()=>{$('out').value='';$('raw').textContent=''};
-
-const TL=['English','Korean','Japanese','Chinese','Spanish','French','German','Vietnamese','Thai'];
-$('targets').innerHTML=TL.map(t=>'<label style="display:inline-block;margin-right:8px"><input type="checkbox" class="tg" value="'+t+'"> '+t+'</label>').join('');
-function loadSet(){$('key').value=L.vk||'';$('dict').value=L.vd||'';const ts=JSON.parse(L.vt||'["English"]');document.querySelectorAll('.tg').forEach(c=>c.checked=ts.includes(c.value));$('theme').value=L.vth||'system';$('ptt').value=L.vptt||'toggle';$('snd').checked=L.vsnd==='1';$('learn').checked=L.vlearn!=='0';$('keep').value=L.vk2||'99999'}
-function applyTheme(){const t=L.vth||'system';document.body.classList.toggle('light',t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches))}applyTheme();hist();
-$('setBtn').onclick=()=>{loadSet();setDlg.showModal()};
-document.querySelectorAll('.tg').forEach(c=>c.onchange=()=>{if(document.querySelectorAll('.tg:checked').length>3){c.checked=false;toast('최대 3개')}});
-$('save').onclick=()=>{L.vk=$('key').value.trim();L.vd=$('dict').value;L.vt=JSON.stringify([...document.querySelectorAll('.tg:checked')].map(c=>c.value));L.vth=$('theme').value;L.vptt=$('ptt').value;L.vsnd=$('snd').checked?'1':'0';L.vlearn=$('learn').checked?'1':'0';L.vk2=$('keep').value;applyTheme();hist();setDlg.close();toast('저장됨')};
-$('delAll').onclick=()=>{if(confirm('기록을 모두 삭제할까요?')){L.vh='[]';hist()}};
-$('dsearch').oninput=()=>{const q=$('dsearch').value.toLowerCase();$('dict').value=(L.vd||'').split('\n').filter(l=>l.toLowerCase().includes(q)).join('\n')};
-$('dimp').onclick=()=>$('dfile').click();$('dfile').onchange=async e=>{const t=await e.target.files[0].text();const ws=t.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);L.vd=[...new Set((L.vd||'').split('\n').concat(ws))].filter(Boolean).join('\n');loadSet();toast(ws.length+'개 추가')};
-$('statBtn').onclick=()=>{const s=JSON.parse(L.vs||'{"w":0,"sec":0,"n":0,"days":[]}');const wpm=s.sec?Math.round(s.w/(s.sec/60)):0;const saved=Math.max(0,Math.round(s.w/40-s.sec/60));
- const ds=[...s.days].sort();let best=0,run=0,prev=null;for(const d of ds){run=prev&&(new Date(d)-new Date(prev))===864e5?run+1:1;best=Math.max(best,run);prev=d}const today=new Date().toISOString().slice(0,10),yest=new Date(Date.now()-864e5).toISOString().slice(0,10);const cur=(ds.at(-1)===today||ds.at(-1)===yest)?run:0;
- $('statBody').innerHTML=[['받아쓴 단어',s.w],['평균 속도(WPM)',wpm],['받아쓴 시간(분)',Math.round(s.sec/60)],['절약한 시간(분)',saved],['활동일',ds.length],['현재 연속',cur+'일'],['최장 연속',best+'일']].map(x=>'<div class="stat">'+x[0]+'<b>'+x[1]+'</b></div>').join('');statDlg.showModal()};
-$('undo').onclick=()=>{if(lastRaw){$('out').value=lastRaw;toast('AI 정리 전 원문으로 되돌렸습니다')}else toast('되돌릴 내용이 없습니다')};
-$('copyLast').onclick=()=>{const h=prune();if(h[0]){navigator.clipboard.writeText(h[0].o);toast('마지막 결과를 복사했습니다')}};
-$('out').addEventListener('focus',()=>{$('out').dataset.before=$('out').value});
-$('out').addEventListener('blur',()=>{if(L.vlearn==='0')return;const a=($('out').dataset.before||'').split(/\s+/),b=$('out').value.split(/\s+/);if(a.length!==b.length||a.length>80)return;const diff=[];a.forEach((w,i)=>{if(w!==b[i]&&w.length>1&&b[i].length>1)diff.push(w+'='+b[i])});if(diff.length&&diff.length<=3){const cur=(L.vd||'').split('\n');diff.forEach(d=>{if(!cur.includes(d))cur.push(d)});L.vd=cur.filter(Boolean).join('\n');toast('사전에 학습: '+diff.join(', '))}});
-function view(v){document.body.classList.remove('watch','glass');if(v)document.body.classList.add(v);$('view').value=v}
-$('view').onchange=e=>view(e.target.value);
-const q=new URLSearchParams(location.search);if(q.get('mode'))view(q.get('mode'));if(q.get('m')){mode=q.get('m')}
-if(q.get('text'))$('out').value=q.get('text');
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+document.addEventListener('keydown',e=>{if(e.altKey&&e.code==='Space'){e.preventDefault();on?stop():start()}if(e.altKey&&/^Digit[123]$/.test(e.code))document.querySelectorAll('#modes button')[+e.code.slice(5)-1].click()});
+function speak(){const u=new SpeechSynthesisUtterance($('out').value);u.lang=mode==='translate'?{English:'en-US',Korean:'ko-KR',Japanese:'ja-JP',Chinese:'zh-CN',Spanish:'es-ES',French:'fr-FR',German:'de-DE',Vietnamese:'vi-VN',Thai:'th-TH'}[$('to').value]:$('lang').value;speechSynthesis.cancel();speechSynthesis.speak(u)}
+$('speak').onclick=speak;$('copy').onclick=()=>{navigator.clipboard.writeText($('out').value);toast('복사됨')};$('share').onclick=()=>navigator.share?navigator.share({text:$('out').value}):$('copy').click();
+$('clear').onclick=()=>{$('out').value='';$('raw').textContent=''};$('undo').onclick=()=>{if(lastRaw){$('out').value=lastRaw;toast('원문으로 되돌렸습니다')}else toast('되돌릴 내용이 없습니다')};
+let before='';$('out').onfocus=()=>before=$('out').value;$('out').onblur=()=>{if(L.vlearn==='0')return;const a=before.split(/\s+/),b=$('out').value.split(/\s+/);if(a.length!==b.length||a.length>80)return;const d=[];a.forEach((w,i)=>{if(w!==b[i]&&w.length>1&&b[i].length>1)d.push(w+'='+b[i])});if(d.length&&d.length<=3){const c=(L.vd||'').split('\n').filter(Boolean);d.forEach(x=>{if(!c.includes(x))c.push(x)});L.vd=c.join('\n');toast('사전에 학습: '+d.join(', '))}};
+function view(v){document.body.classList.remove('watch','glass');if(v)document.body.classList.add(v);document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.w===v));show('home')}
+segs('views','w',view);const q=new URLSearchParams(location.search);if(q.get('mode'))view(q.get('mode'));if(q.get('m')){document.querySelector('#modes [data-m="'+q.get('m')+'"]')?.click()}if(q.get('text'))$('out').value=q.get('text');
+mini();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
