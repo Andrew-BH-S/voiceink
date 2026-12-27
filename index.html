@@ -79,7 +79,7 @@ body.dm-listen #dpB{flex:none}body.dm-listen #dpB.flip{transform:none}body.dm-li
 .dbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--sf)}.dbar button{background:var(--sf2);border-radius:99px;padding:9px 13px;font-size:13px;font-weight:700}.dbar button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
 #dres{display:none;position:fixed;inset:0;z-index:40;background:#0009;align-items:center;justify-content:center}#dres.open{display:flex}
 #dres .card{margin:0;width:min(92vw,420px);max-height:80vh;overflow:auto}#dres pre{white-space:pre-wrap;font:inherit;font-size:17px;line-height:1.55;margin:8px 0}
-#dpbd{display:none;position:fixed;inset:0;background:#0009;z-index:45;align-items:center;justify-content:center}#dpbd.open{display:flex}#dpbd .card{width:min(92vw,400px);max-height:80vh;overflow:auto;margin:0}.pbr{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--sf2)}.pbr span{flex:1;font-weight:700;font-size:14px}.pbr button{background:var(--sf2);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700}.dtabs button{padding:10px 2px;font-size:12.5px;white-space:nowrap}body.dm-text .dmic,body.dm-text #dflip{display:none}body.dm-text #dpB.flip{transform:none}body.dm-text .dhead .st{color:#e11d48}body.dbig .dmb{font-size:30px}body.dbig .dbar,body.dbig #appsw{display:none}</style></head><body data-v="home"><svg width="0" height="0" style="position:absolute"><defs>
+#dpbd{display:none;position:fixed;inset:0;background:#0009;z-index:45;align-items:center;justify-content:center}#dpbd.open{display:flex}#dpbd .card{width:min(92vw,400px);max-height:80vh;overflow:auto;margin:0}.pbr{display:flex;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--sf2)}.pbr span{flex:1;font-weight:700;font-size:14px}.pbr button{background:var(--sf2);border-radius:99px;padding:7px 11px;font-size:12px;font-weight:700}.dtabs button{padding:10px 2px;font-size:12.5px;white-space:nowrap}body.dm-text .dmic,body.dm-text #dflip{display:none}body.dm-text #dpB.flip{transform:none}body.dm-text .dhead .st{color:#e11d48}body.dbig .dmb{font-size:30px}body.dbig .dbar,body.dbig #appsw{display:none}.ovl{display:none;position:fixed;inset:0;background:#0009;z-index:46;align-items:center;justify-content:center}.ovl.open{display:flex}.ovl .card{width:min(92vw,400px);max-height:82vh;overflow:auto;margin:0}.sl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;margin-top:8px}.sl select{background:var(--sf2);border:0;border-radius:12px;padding:10px;font-size:14px}body.dbig #dual{background:#000}body.dbig .dmb{background:#151515;color:#fff}body.dbig .dmb small{color:#9aa}</style></head><body data-v="home"><svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm6-4a1 1 0 1 1 2 0 8 8 0 0 1-7 7.94V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.06A8 8 0 0 1 4 11a1 1 0 1 1 2 0 6 6 0 0 0 12 0Z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.500 5.700 12 3Zm0 0a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4ZM13.500 6.500l4 4"/></symbol>
@@ -138,10 +138,12 @@ body.dm-listen #dpB{flex:none}body.dm-listen #dpB.flip{transform:none}body.dm-li
 <div id="dual"><div class="dtop"><div class="dtabs"><button data-dm="talk" class="on">실시간통역</button><button data-dm="text">텍스트입력</button><button data-dm="listen">듣기</button><button id="dcam" aria-label="촬영 번역">촬영</button></div></div>
 <section class="dp flip" id="dpB"><div class="dhead"><select id="dlB"></select><span class="st" id="dstB"></span><button class="dmic" id="dmicB" aria-label="마이크"><svg width="26" height="26"><use href="#i-mic"/></svg></button></div><div class="dmsgs" id="dmB"></div></section><section class="dp" id="dpA"><div class="dhead"><select id="dlA"></select><span class="st" id="dstA"></span><button class="dmic" id="dmicA" aria-label="마이크"><svg width="26" height="26"><use href="#i-mic"/></svg></button></div><div class="dmsgs" id="dmA"></div></section>
 <div id="dtext"><input id="dti" placeholder="내가 하는 말을 입력하세요" autocomplete="off"><button class="btn" id="dsend">보내기</button></div>
-<div class="dbar"><button id="dauto" class="on">자동 교대</button><button id="dtts" class="on">🔊 읽기</button><button id="dflip" class="on">↕ 상대 방향</button><button id="dpb">문구집</button><button id="dpaste">붙여넣기 번역</button><button id="dsum">요약</button><button id="dexp">공유</button><button id="dclr">비우기</button></div>
+<div class="dbar"><button id="dauto" class="on">자동 교대</button><button id="dtts" class="on">🔊 읽기</button><button id="dflip" class="on">↕ 상대 방향</button><button id="dpb">문구집</button><button id="dpaste">붙여넣기 번역</button><button id="dsum">요약</button><button id="dsave">저장</button><button id="dsv">보관함</button><button id="dset">설정</button><button id="dexp">공유</button><button id="dclr">비우기</button></div>
 <input type="file" id="dfile" accept="image/*" capture="environment" hidden></div>
 <div id="dres"><div class="card"><b id="drt" style="font-size:16px">번역 결과</b><pre id="drb"></pre><div style="display:flex;gap:8px"><button class="btn g" id="drc">복사</button><button class="btn g" id="drs">읽기</button><button class="btn" id="drx" style="margin-left:auto">닫기</button></div></div></div>
 <div id="dpbd"><div class="card"><b style="font-size:16px">문구집</b><div style="display:flex;gap:6px;margin:10px 0"><input id="dpbi" placeholder="자주 쓰는 말 추가" autocomplete="off" style="flex:1"><button class="btn" id="dpba">추가</button></div><div id="dpbl"></div><button class="btn g" id="dpbx" style="margin-top:10px;width:100%">닫기</button></div></div>
+<div id="dsvd" class="ovl"><div class="card"><b style="font-size:16px">저장된 대화</b><div id="dsvl"></div><button class="btn g" id="dsvx" style="margin-top:10px;width:100%">닫기</button></div></div>
+<div id="dsetd" class="ovl"><div class="card"><b style="font-size:16px">듀얼토크 설정</b><label class="sl">번역 읽기 목소리<select id="dvoi"></select></label><button class="btn g" id="dvot" style="width:100%;margin:6px 0">미리 듣기</button><label class="sl">읽기 속도 <span id="drv">1.0</span><input type="range" id="drate" min="0.6" max="1.6" step="0.1"></label><button class="btn g" id="dint" style="width:100%;margin:6px 0"></button><div id="dnat"><button class="btn g" id="dbt" style="width:100%;margin:6px 0"></button><button class="btn g" id="dml" style="width:100%;margin:6px 0">오프라인 번역 팩 받기 (현재 언어쌍)</button></div><button class="btn" id="dsetx" style="width:100%;margin-top:6px">닫기</button></div></div>
 <div id="exitdlg" style="display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center"><div class="card" style="margin:0;width:min(86vw,340px);text-align:center"><b style="font-size:18px">앱을 종료할까요?</b><p style="color:var(--mut);margin:8px 0 16px">종료하면 마이크도 꺼집니다.</p><div style="display:flex;gap:10px"><button class="btn g" id="exno" style="flex:1">계속 사용</button><button class="btn" id="exyes" style="flex:1">나가기</button></div></div></div>
 <button id="fab" aria-label="단어 추가"><svg width="28" height="28"><use href="#i-plus"/></svg></button><div class="toast" id="toast"></div>
 <nav id="nav"><button data-v="home" class="on"><svg width="22" height="22"><use href="#i-home"/></svg>홈</button><button data-v="hist"><svg width="22" height="22"><use href="#i-clock"/></svg>기록</button><button data-v="dict"><svg width="22" height="22"><use href="#i-book"/></svg>사전</button><button data-v="set"><svg width="22" height="22"><use href="#i-user"/></svg>계정</button></nav><script>
@@ -159,7 +161,7 @@ for(const x of arr){if(seen.includes(x.ts))continue;seen.push(x.ts);h.unshift({o
 try{const s=JSON.parse(localStorage.vs||'{"w":0,"sec":0,"n":0,"days":[]}');s.w+=(x.o||x.r).trim().split(/\s+/).length;s.n++;const d=new Date(x.ts).toISOString().slice(0,10);if(!s.days.includes(d))s.days.push(d);localStorage.vs=JSON.stringify(s)}catch(e){}}
 h.sort((a,b)=>b.ts-a.ts);localStorage.vh=JSON.stringify(h.slice(0,300));localStorage.vwts=JSON.stringify(seen.slice(-500));try{mini();rh()}catch(e){}return n}catch(e){return -1}};
 const $=i=>document.getElementById(i),L=localStorage,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const LANGS=[["ko-KR","한국어","Korean"],["en-US","English","English"],["ja-JP","日本語","Japanese"],["zh-CN","中文","Chinese"],["es-ES","Español","Spanish"],["fr-FR","Français","French"],["de-DE","Deutsch","German"],["vi-VN","Tiếng Việt","Vietnamese"],["th-TH","ไทย","Thai"]];
+const LANGS=[["ko-KR","한국어","Korean"],["en-US","English","English"],["ja-JP","日本語","Japanese"],["zh-CN","中文","Chinese"],["es-ES","Español","Spanish"],["fr-FR","Français","French"],["de-DE","Deutsch","German"],["vi-VN","Tiếng Việt","Vietnamese"],["th-TH","ไทย","Thai"],["it-IT","Italiano","Italian"],["pt-BR","Português","Portuguese"],["ru-RU","Русский","Russian"],["ar-SA","العربية","Arabic"],["hi-IN","हिन्दी","Hindi"],["id-ID","Bahasa Indonesia","Indonesian"],["tr-TR","Türkçe","Turkish"],["nl-NL","Nederlands","Dutch"],["pl-PL","Polski","Polish"],["sv-SE","Svenska","Swedish"],["ro-RO","Română","Romanian"],["hu-HU","Magyar","Hungarian"],["ms-MY","Bahasa Melayu","Malay"],["fil-PH","Filipino","Filipino"],["gu-IN","ગુજરાતી","Gujarati"],["uk-UA","Українська","Ukrainian"],["cs-CZ","Čeština","Czech"],["el-GR","Ελληνικά","Greek"]];
 let mode='dictate',rec=null,on=false,final='',lastRaw='',t0=0,ht='all',dt='all';
 const J=(k,d)=>{try{return JSON.parse(L[k]||d)}catch(e){return JSON.parse(d)}};
 $('lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');$('to').innerHTML=LANGS.map(l=>'<option value="'+l[2]+'">'+l[1]+'</option>').join('');
@@ -228,7 +230,7 @@ function view(v){document.body.classList.remove('watch','glass');if(v)document.b
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>view(b.dataset.w));document.addEventListener('keydown',e=>{if(e.key==='Escape')view('')});const q=new URLSearchParams(location.search);window.__q=q;view(q.get('mode')||'');if(q.get('m')){document.querySelector('#modes [data-m="'+q.get('m')+'"]')?.click()}if(q.get('text'))$('out').value=q.get('text');
 $('kopen').onclick=()=>{$('key').value='';show('key')};
 $('kcan').onclick=()=>{$('key').value='';history.back()};
-$('ksave').onclick=()=>{const k=$('key').value.trim();if(!k)return toast('키를 입력하세요');if(!/^AIza/.test(k)&&!confirm('일반적인 Gemini 키 형식(AIza로 시작)이 아닙니다. 그래도 저장할까요?'))return;L.vk=k;$('key').value='';toast('저장됨');history.back()};
+$('ksave').onclick=()=>{const k=$('key').value.trim();if(!k)return toast('키를 입력하세요');if(!/^AIza/.test(k)&&!confirm('일반적인 Gemini 키 형식(AIza로 시작)이 아닙니다. 그래도 저장할까요?'))return;L.vk=k;try{window.VIAndroid&&VIAndroid.setKey&&VIAndroid.setKey(k)}catch(e){}$('key').value='';toast('저장됨');history.back()};
 $('kdel').onclick=()=>{if(confirm('저장된 키를 삭제할까요?')){delete L.vk;$('key').value='';toast('삭제됨');history.back()}};
 history.replaceState({root:1},'');history.pushState({v:'home'},'');
 let exiting=false;window.addEventListener('popstate',e=>{if(exiting)return;const s=e.state;if(s&&s.v){show(s.v,true);return}
@@ -255,29 +257,34 @@ function dRender(live){
  L.dtm=JSON.stringify(D.msgs.slice(-60));
 }
 dRender();
+function dP(text,from,to){const g=(L.vd||'').replace(/\n/g,'; ');return 'Translate from '+dn(from)+' to '+dn(to)+' as a natural live interpreter. '+(L.dtone?'Tone: '+L.dtone+'. ':'')+(g?'Glossary (source=target): '+g+'. ':'')+'Output only the translation.\n\n'+text}
+window.__mlq={};window.__mlres=(id,r)=>{const f=window.__mlq[id];if(f){delete window.__mlq[id];f(r)}};
+const l2=c=>c.startsWith('zh')?'zh':c.startsWith('fil')?'tl':c.slice(0,2);
+function mlTr(text,from,to){return new Promise(res=>{if(!(window.VIAndroid&&VIAndroid.mlTranslate))return res(null);const id=Date.now()+''+Math.random();window.__mlq[id]=res;setTimeout(()=>{if(window.__mlq[id]){delete window.__mlq[id];res(null)}},20000);try{VIAndroid.mlTranslate(id,text,l2(from),l2(to))}catch(e){res(null)}})}
 async function dTr(text,from,to){
  if(from.slice(0,2)===to.slice(0,2)&&from.slice(0,2)!=='zh')return text;
- const g=(L.vd||'').replace(/\n/g,'; ');
- let o=null;try{o=await ai('Translate from '+dn(from)+' to '+dn(to)+' as a natural live interpreter. '+(L.dtone?'Tone: '+L.dtone+'. ':'')+(g?'Glossary (source=target): '+g+'. ':'')+'Output only the translation.\n\n'+text)}catch(e){}
+ let o=null;
+ if(navigator.onLine!==false){try{o=await ai(dP(text,from,to))}catch(e){}}
  if(o)return o;
- try{const sc=c=>c.startsWith('zh')?'zh-CN':c.slice(0,2);const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sc(from)+'|'+sc(to));const j=await r.json();const t=j.responseData&&j.responseData.translatedText;
+ o=await mlTr(text,from,to);if(o)return o+' (오프라인)';
+ try{const sc=c=>c.startsWith('zh')?'zh-CN':c.startsWith('fil')?'tl':c.slice(0,2);const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sc(from)+'|'+sc(to));const j=await r.json();const t=j.responseData&&j.responseData.translatedText;
   if(j.responseStatus==200&&t&&!/MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t))return t}catch(e){}
  return '⚠ 번역하지 못했어요. 계정 탭에 Gemini 키를 넣거나 잠시 후 다시 시도하세요';
 }
-function dSpeak(t,lang){if(!D.tts||D.m==='text'||!window.speechSynthesis||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang;speechSynthesis.speak(u)}
+function dSpeak(t,lang){if(!D.tts||D.m==='text'||!window.speechSynthesis||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang;const vn=L['dvo_'+lang];if(vn){const v=speechSynthesis.getVoices().find(x=>x.name===vn);if(v)u.voice=v}u.rate=parseFloat(L.drate||'1');speechSynthesis.speak(u)}
 function dStop(keep){const r=D.rec;D.rec=null;if(!keep)D.side=null;if(r)try{r.abort()}catch(e){};['A','B'].forEach(s=>$('dmic'+s).classList.remove('rec'));try{if(!keep)speechSynthesis.cancel()}catch(e){}}
 function dListen(s){
  if(!SR){alert('음성 인식을 지원하는 안드로이드 크롬/삼성 인터넷이나 보이스잉크 앱에서 열어 주세요');return}
  dStop(true);D.side=s;
  const lis=D.m==='listen',micS=lis?'A':s,side=lis?'B':s,other=lis?'A':(s==='A'?'B':'A');
  const src=dl(side),dst=dl(other);
- const r=new SR();D.rec=r;r.lang=src;r.interimResults=true;r.continuous=false;let fin='';
+ const r=new SR();D.rec=r;r.lang=src;r.interimResults=true;r.continuous=false;let fin='',lastI=0,lastTr='',itk=0;
  $('dmic'+micS).classList.add('rec');$('dst'+micS).textContent=lis?'상대 말을 듣는 중…':dk(src)+' 듣는 중…';
- r.onresult=e=>{let i='';fin='';for(let k=0;k<e.results.length;k++){const x=e.results[k];if(x.isFinal)fin+=x[0].transcript;else i+=x[0].transcript}dRender({side,t:{[side]:fin+i}})};
+ r.onresult=e=>{let i='';fin='';for(let k=0;k<e.results.length;k++){const x=e.results[k];if(x.isFinal)fin+=x[0].transcript;else i+=x[0].transcript}const cur=fin+i;dRender({side,t:{[side]:cur,[other]:lastTr}});if(L.vk&&L.dint!=='0'&&navigator.onLine!==false&&cur.length>=4&&Date.now()-lastI>1100){lastI=Date.now();const tk=++itk;ai(dP(dictFix(cur),src,dst)).then(o=>{if(o&&tk===itk&&D.rec===r){lastTr=o+' …';dRender({side,t:{[side]:fin+i,[other]:lastTr}})}}).catch(()=>{})}};
  r.onerror=e=>{$('dst'+micS).textContent=e.error==='no-speech'?'':'오류: '+e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed')D.side=null};
  r.onend=async()=>{
   $('dmic'+micS).classList.remove('rec');if(D.rec!==r)return;D.rec=null;$('dst'+micS).textContent='';
-  const text=fin.trim();
+  itk++;const text=fin.trim();
   if(text){const m={side,t:{[side]:text}};D.msgs.push(m);dRender();const tr=await dTr(dictFix(text),src,dst);m.t[other]=tr;dRender();dSpeak(tr,dst)}else dRender();
   if(D.auto&&D.side){const nx=lis?'A':(text?(s==='A'?'B':'A'):s);setTimeout(()=>{if(D.side)dListen(nx)},350)}
  };
@@ -327,6 +334,29 @@ if('mediaSession' in navigator){try{const go=()=>{if(cv!=='dual')return;D.side?d
  window.dvMedia=go;for(const a of['play','pause','nexttrack','previoustrack'])navigator.mediaSession.setActionHandler(a,go);
  navigator.mediaSession.metadata=new MediaMetadata({title:'Dualvoice_andrew',artist:'이어폰 버튼으로 통역 시작/중지'})}catch(e){}}
 {const q=window.__q||new URLSearchParams(location.search);if(q.get('app')==='dual'){show('dual',1);const m=q.get('dm');if(m)dMode(m);if(q.get('paste'))setTimeout(dPaste,400);if(q.get('cam'))setTimeout(()=>{try{$('dcam').click()}catch(e){}},1200);if(q.get('tx')){const tx=q.get('tx');setTimeout(async()=>{const m={side:'A',t:{A:tx}};D.msgs.push(m);dRender();m.t.B=await dTr(tx,dl('A'),dl('B'));dRender()},500)}if(q.get('big')){document.documentElement.style.setProperty('--dfs','30px');document.body.classList.add('dbig');if(m==='listen'||!m)setTimeout(()=>{try{dListen('A')}catch(e){}},900)}}}
+
+
+/* ===== settings / saved / native bridge ===== */
+const nat=()=>!!(window.VIAndroid);
+$('dnat').style.display=nat()?'':'none';
+function dVoices(){const v=speechSynthesis.getVoices().filter(x=>x.lang.slice(0,2)===dl('B').slice(0,2));$('dvoi').innerHTML='<option value="">기본</option>'+v.map(x=>'<option>'+esc(x.name)+'</option>').join('');$('dvoi').value=L['dvo_'+dl('B')]||''}
+try{speechSynthesis.onvoiceschanged=dVoices}catch(e){}
+function dSetUI(){dVoices();$('drate').value=L.drate||'1';$('drv').textContent=(+(L.drate||1)).toFixed(1);$('dint').textContent='말하는 중 임시 번역: '+(L.dint==='0'?'꺼짐':'켜짐');$('dbt').textContent='이어폰(블루투스) 마이크 우선: '+(L.dbt==='1'?'켜짐':'꺼짐')}
+$('dset').onclick=()=>{dSetUI();$('dsetd').classList.add('open')};$('dsetx').onclick=()=>$('dsetd').classList.remove('open');
+$('dvoi').onchange=()=>{L['dvo_'+dl('B')]=$('dvoi').value};
+$('drate').oninput=()=>{L.drate=$('drate').value;$('drv').textContent=(+L.drate).toFixed(1)};
+$('dvot').onclick=()=>{try{speechSynthesis.cancel()}catch(e){};const keep=D.tts,km=D.m;D.tts=true;D.m='talk';dSpeak('Hello, nice to meet you. 안녕하세요.',dl('B'));D.tts=keep;D.m=km};
+$('dint').onclick=()=>{L.dint=L.dint==='0'?'1':'0';dSetUI()};
+$('dbt').onclick=()=>{L.dbt=L.dbt==='1'?'0':'1';try{VIAndroid.setBt&&VIAndroid.setBt(L.dbt==='1')}catch(e){}dSetUI()};
+$('dml').onclick=()=>{try{VIAndroid.mlDownload(l2(dl('A')),l2(dl('B')));toast('오프라인 번역 팩을 받는 중이에요. 와이파이를 켜 두세요')}catch(e){toast('앱에서만 쓸 수 있어요')}};
+if(nat()){try{VIAndroid.setBt&&VIAndroid.setBt(L.dbt==='1');L.vk&&VIAndroid.setKey&&VIAndroid.setKey(L.vk)}catch(e){}}
+const SV=J('dsv2','[]');
+function svRender(){$('dsvl').innerHTML=SV.length?SV.map((s,i)=>'<div class="pbr"><span>'+esc(s.title)+'<br><small style="color:var(--mut);font-weight:400">'+new Date(s.ts).toLocaleString('ko-KR')+' · '+s.msgs.length+'개</small></span><button data-o="'+i+'">열기</button><button data-x="'+i+'">삭제</button></div>').join(''):'<p style="color:var(--mut)">저장된 대화가 없어요</p>';
+ $('dsvl').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{D.msgs=SV[b.dataset.o].msgs.slice();$('dsvd').classList.remove('open');dRender()});
+ $('dsvl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{SV.splice(b.dataset.x,1);L.dsv2=JSON.stringify(SV);svRender()})}
+$('dsave').onclick=()=>{if(!D.msgs.length)return toast('저장할 대화가 없어요');const f=D.msgs[0];SV.unshift({ts:Date.now(),title:(f.t[f.side]||'').slice(0,24)||'대화',msgs:D.msgs.slice()});L.dsv2=JSON.stringify(SV.slice(0,30));toast('저장했어요')};
+$('dsv').onclick=()=>{svRender();$('dsvd').classList.add('open')};$('dsvx').onclick=()=>$('dsvd').classList.remove('open');
+if(new URLSearchParams(location.search).get('big')){try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}}
 
 window.dReady=1;
 /* app switch */
